@@ -1,0 +1,32 @@
+name: Refresh search metadata
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-metadata-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+      - name: Regenerate sitemap, AI summary and metadata
+        run: python3 scripts/metadata.py
+      - name: Commit generated changes
+        run: |
+          git add -- '*.html' sitemap.xml llms.txt robots.txt
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh search metadata"
+          git push origin HEAD:main
