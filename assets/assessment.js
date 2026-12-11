@@ -172,6 +172,8 @@ function advanceAssessment(key, answer) {
     assessmentPath().slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
   }
   assessmentAnswers[key] = answer;
+  if (key === 'goal') window.mortgagePreferredGoal = null;
+  else if (window.mortgagePreferredGoal) assessmentAnswers.goal = window.mortgagePreferredGoal;
   assessmentStep += 1;
   renderAssessment();
 }
