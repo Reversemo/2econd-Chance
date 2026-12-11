@@ -68,14 +68,20 @@ dialog :focus-visible,
 }
 
 .nav-row nav a, .nav-cta { white-space: nowrap; }
-.agent-disclosure {
-  padding-block: 14px;
-  border-bottom: 1px solid var(--border);
+.footer-licences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  padding-block: 20px;
+  border-top: 1px solid var(--border);
   font-size: 13px;
   line-height: 1.5;
 }
-.agent-disclosure strong { font-size: 14px; }
-.agent-disclosure p { margin: 2px 0 0; }
+.footer-licences strong { font-size: 14px; }
+.footer-licences p { margin: 2px 0 0; }
+@media (max-width: 560px) {
+  .footer-licences { grid-template-columns: 1fr; }
+}
 
 /* White contact section with readable emerald text and controls. */
 #contact {
