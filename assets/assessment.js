@@ -34,6 +34,78 @@ const assessmentDialog = document.querySelector('#assessment-dialog');
 const assessmentContent = document.querySelector('#assessment-content');
 let assessmentAnswers = {};
 let assessmentStep = 0;
+const captureEndpoint = 'https://script.google.com/macros/s/AKfycby5Za25pm9W2FDOrUOj1HFjYeRk0fIySO3BsZsPvLitkM1-DHss7r5NAxV6K_oCEwBMdw/exec';
+const captureConsent = 'I agree that Rishi Bulsara at Premiere Mortgage Centre Inc. may store my answers and contact details to respond to this mortgage inquiry. This is not a mortgage application or a subscription to marketing emails.';
+let captureStartedAt = Date.now();
+let captureContact = {name: '', email: '', phone: '', consent: false};
+let captureRequest = null;
+let captureSaved = null;
+let captureSending = false;
+
+function renderCaptureForm() {
+  const form = document.createElement('form'); form.className = 'assessment-capture-form';
+  const heading = document.createElement('h3'); heading.textContent = 'Where can we reach you?';
+  const note = document.createElement('p'); note.className = 'form-note';
+  note.textContent = 'Send your answers to Rishi for a personal review. Please leave account numbers and identification details out of this questionnaire.';
+  form.append(heading, note);
+  ['name', 'email', 'phone'].forEach(key => {
+    const label = document.createElement('label'); label.htmlFor = 'capture-' + key;
+    label.textContent = {name: 'Your name', email: 'Email address', phone: 'Phone number (optional)'}[key];
+    const input = document.createElement('input'); input.id = 'capture-' + key; input.name = key;
+    input.type = {name: 'text', email: 'email', phone: 'tel'}[key]; input.autocomplete = key === 'phone' ? 'tel' : key;
+    input.maxLength = {name: 120, email: 254, phone: 40}[key]; input.required = key !== 'phone';
+    input.value = captureContact[key];
+    input.addEventListener('input', () => { captureContact[key] = input.value; captureRequest = null; });
+    form.append(label, input);
+  });
+  const honey = document.createElement('input'); honey.type = 'text'; honey.name = 'website'; honey.tabIndex = -1;
+  honey.autocomplete = 'off'; honey.className = 'capture-honeypot'; honey.setAttribute('aria-hidden', 'true');
+  const consentLabel = document.createElement('label'); consentLabel.className = 'capture-consent';
+  const consent = document.createElement('input'); consent.type = 'checkbox'; consent.required = true; consent.checked = captureContact.consent;
+  consent.addEventListener('change', () => { captureContact.consent = consent.checked; captureRequest = null; });
+  const wording = document.createElement('span'); wording.textContent = captureConsent; consentLabel.append(consent, wording);
+  const send = document.createElement('button'); send.type = 'submit'; send.className = 'button assessment-continue'; send.textContent = 'Send my inquiry';
+  const status = document.createElement('p'); status.className = 'capture-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+  const fallback = document.createElement('a'); fallback.href = 'mailto:yes@2econdchance.ca'; fallback.textContent = 'You can also email yes@2econdchance.ca'; fallback.className = 'capture-fallback';
+  form.append(honey, consentLabel, send, status, fallback);
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (captureSending || captureSaved || !form.reportValidity()) return;
+    if (!captureContact.name.trim()) { status.textContent = 'Please enter your name.'; return; }
+    if (!captureRequest) {
+      const answers = Object.fromEntries(assessmentPath().map(key => [key, assessmentAnswers[key]]));
+      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v1', consent: true, consentVersion: 'inquiry-v1',
+        name: captureContact.name.trim(), email: captureContact.email.trim(), phone: captureContact.phone.trim(), answers,
+        website: honey.value, startedAt: captureStartedAt};
+    }
+    if (Date.now() - captureRequest.startedAt > 14300000) captureRequest.startedAt = Date.now() - 3000;
+    captureSending = true; form.setAttribute('aria-busy', 'true');
+    Array.from(form.elements).forEach(input => { input.disabled = true; });
+    document.querySelectorAll('.assessment-controls button').forEach(button => { button.disabled = true; });
+    send.textContent = 'Sending…'; status.textContent = 'Saving your inquiry. Please wait.';
+    const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 45000);
+    try {
+      const response = await fetch(captureEndpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body: JSON.stringify(captureRequest), redirect: 'follow', credentials: 'omit', signal: controller.signal});
+      const result = await response.json();
+      if (!response.ok || result.ok !== true || result.id !== captureRequest.id) throw new Error('Unconfirmed submission');
+      captureSaved = result; send.textContent = 'Inquiry saved';
+      status.textContent = 'Thank you. Your inquiry has been saved for Rishi to review. Reference: ' + result.id;
+      if (result.notification !== 'sent') status.textContent += ' The email notification needs review. For time-sensitive questions, email yes@2econdchance.ca.';
+    } catch (error) {
+      Array.from(form.elements).forEach(input => { input.disabled = false; }); send.textContent = 'Try sending again';
+      status.textContent = 'We could not confirm your submission. Your answers are still here. Try again, or email yes@2econdchance.ca. Retrying uses the same reference to prevent duplicates.';
+    } finally {
+      clearTimeout(timer); captureSending = false; form.removeAttribute('aria-busy');
+      document.querySelectorAll('.assessment-controls button').forEach(button => { button.disabled = false; });
+    }
+  });
+  if (captureSaved) {
+    Array.from(form.elements).forEach(input => { input.disabled = true; }); send.textContent = 'Inquiry saved';
+    status.textContent = 'Thank you. Your inquiry has been saved for Rishi to review. Reference: ' + captureSaved.id;
+  }
+  assessmentContent.append(form);
+}
 function assessmentPath() {
   const goal = assessmentAnswers.goal;
   let branch = [];
@@ -95,6 +167,7 @@ function answerText(value) {
   return Array.isArray(value) ? value.join(', ') : value;
 }
 function advanceAssessment(key, answer) {
+  captureRequest = null;
   if (JSON.stringify(assessmentAnswers[key]) !== JSON.stringify(answer)) {
     assessmentPath().slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
   }
@@ -140,11 +213,7 @@ function renderAssessment() {
     const caveat = document.createElement('p'); caveat.className = 'form-note';
     caveat.textContent = 'This summary is a starting point for a conversation. It does not determine eligibility, available equity or mortgage approval. A full review and lender assessment are required.';
     assessmentContent.append(caveat);
-    const email = document.createElement('a'); email.className = 'button'; email.textContent = 'Email your summary';
-    const responses = path.map(key => `${mortgageQuestions[key].title}\n${answerText(assessmentAnswers[key])}`).join('\n\n');
-    email.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent('My 2econd Chance mortgage summary')}&body=${encodeURIComponent('Hello Rishi,\n\nI would like to discuss my options. Here is my questionnaire summary.\n\n'+responses+'\n\nMy name:\nBest way to reach me:\n')}`;
-    assessmentContent.append(email);
-    const note = document.createElement('p');note.className='form-note';note.textContent='Opens an email draft for you to review and send. Your answers stay in this browser until you choose to share them.';assessmentContent.append(note);
+    renderCaptureForm();
   } else {
     const key = path[assessmentStep];
     const question = mortgageQuestions[key];
@@ -243,16 +312,19 @@ function renderAssessment() {
     assessmentContent.append(options);
   }
   const controls = document.createElement('div'); controls.className = 'assessment-controls';
-  if (assessmentStep > 0) {
+  if (assessmentStep > 0 && !captureSaved) {
     const back = document.createElement('button');back.className='text-link';back.textContent='← Back';back.addEventListener('click',()=>{assessmentStep-=1;renderAssessment();});controls.append(back);
   }
-  const reset = document.createElement('button');reset.className='text-link';reset.textContent='Start again';reset.addEventListener('click',()=>{assessmentStep=0;assessmentAnswers={};renderAssessment();});controls.append(reset);assessmentContent.append(controls);
+  const reset = document.createElement('button');reset.className='text-link';reset.textContent='Start again';reset.addEventListener('click',()=>{assessmentStep=0;assessmentAnswers={};captureRequest=null;captureSaved=null;captureStartedAt=Date.now();captureContact.consent=false;renderAssessment();});controls.append(reset);assessmentContent.append(controls);
   title.focus();
 }
 function openAssessment(event) {
   if (event) event.preventDefault();
-  assessmentStep = 0; assessmentAnswers = {};
+  if (captureSending) { assessmentDialog.showModal(); return; }
+  if (!captureContact.name) captureContact.name = document.querySelector('#name').value;
+  if (!captureContact.email) captureContact.email = document.querySelector('#email').value;
   assessmentDialog.showModal(); renderAssessment();
 }
 document.querySelectorAll('.assessment-start, .button[href="#contact"], [data-interest]').forEach(button=>button.addEventListener('click',openAssessment));
 document.querySelector('.assessment-close').addEventListener('click',()=>assessmentDialog.close());
+
