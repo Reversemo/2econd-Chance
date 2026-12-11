@@ -161,9 +161,21 @@ dialog :focus-visible,
 #assessment-dialog .assessment-detail-form{background:transparent;padding:0;color:#044e3a}
 #assessment-dialog .assessment-detail-form textarea{margin-bottom:16px}
 #assessment-dialog .assessment-controls{border-top:1px solid #e0e9e4;padding-top:18px;margin-top:24px}
+#assessment-dialog .assessment-capture-form{display:grid;gap:12px;background:#f4faf7;padding:24px;border:1px solid #d7e2de;border-radius:14px;color:#044e3a;margin-top:24px}
+#assessment-dialog .assessment-capture-form h3{font-size:24px;margin:0}
+#assessment-dialog .assessment-capture-form p{margin:0}
+#assessment-dialog .assessment-capture-form>label:not(.capture-consent){font-size:16px;margin:4px 0 0;font-weight:600}
+#assessment-dialog .capture-consent{display:flex;align-items:flex-start;gap:12px;font-size:14px;line-height:1.6;margin:10px 0}
+#assessment-dialog .capture-consent input{margin-top:3px}
+#assessment-dialog .capture-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+#assessment-dialog .capture-status{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+#assessment-dialog .capture-status:empty{display:none}
+#assessment-dialog .capture-fallback{font-size:14px;overflow-wrap:anywhere;color:#044e3a}
+#assessment-dialog .assessment-capture-form .button:disabled{background:#dbe5e0;color:#476559;cursor:default}
 #assessment-dialog .text-link{color:#476559;border-color:transparent;font-size:14px}
 #assessment-dialog .form-note{color:#566960;font-size:14px}
 #assessment-dialog .answer-summary{border-color:#d7e2de}
 #assessment-dialog :focus-visible{outline:3px solid #12aa8b;outline-offset:3px}
 #assessment-dialog .assessment-masthead :focus-visible{outline-color:white}
 @media(max-width:600px){#assessment-dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:18px}.assessment-masthead{padding:18px 20px}.assessment-masthead .brand{font-size:19px}#assessment-content{padding:24px 22px;min-height:430px}.assessment-progress{gap:8px}.assessment-progress li{font-size:12px}#assessment-dialog .assessment-continue{width:100%}}
+
