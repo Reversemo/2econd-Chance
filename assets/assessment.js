@@ -97,7 +97,7 @@ function renderCaptureForm() {
       status.textContent = 'We could not confirm your submission. Your answers are still here. Try again, or email yes@2econdchance.ca. Retrying uses the same reference to prevent duplicates.';
     } finally {
       clearTimeout(timer); captureSending = false; form.removeAttribute('aria-busy');
-      document.querySelectorAll('.assessment-controls button').forEach(button => { button.disabled = false; });
+      document.querySelectorAll('.assessment-controls button').forEach(button => { button.disabled = !!captureSaved && button.textContent.includes('Back'); });
     }
   });
   if (captureSaved) {
