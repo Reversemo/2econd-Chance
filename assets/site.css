@@ -141,3 +141,49 @@ html { scroll-padding-top: 180px; }
 .assessment-options button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 #assessment-dialog .answer-summary dt{font-size:14px}
 #assessment-dialog .answer-summary dd{font-size:16px}
+
+/* Modern, scoped questionnaire presentation. */
+#assessment-dialog{background:#fff;color:#044e3a;--border:#d7e2de;padding:0;border:1px solid #d7e2de;border-radius:24px;width:min(820px,calc(100% - 32px));max-height:90dvh;box-shadow:0 24px 90px #002c2340}
+#assessment-dialog::backdrop{background:#022d25a6;backdrop-filter:blur(5px)}
+.assessment-masthead{background:#044e3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:23px 32px;gap:20px}
+.assessment-masthead .brand{font-size:22px;gap:12px}
+.assessment-masthead .logo{width:42px;height:45px;flex-shrink:0}
+#assessment-dialog .assessment-close{position:static;color:#fff;background:transparent;font-size:14px;padding:8px;white-space:nowrap}
+#assessment-content{padding:30px 40px 34px;min-height:460px}
+#assessment-dialog h2{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.025em;margin:24px 0 16px}
+#assessment-dialog .eyebrow{color:#477064;font-size:11px!important;margin:28px 0 0}
+.assessment-progress{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0}
+.assessment-progress li{font-size:13px;font-weight:600;color:#77847f;border-top:4px solid #e5ebe8;padding-top:10px}
+.assessment-progress .current{color:#044e3a;border-color:#12aa8b}
+.assessment-progress .complete{color:#426d5e;border-color:#044e3a}
+#assessment-dialog .assessment-help{color:#566960;font-size:16px;line-height:1.6}
+#assessment-dialog .assessment-options{gap:14px;margin:25px 0}
+#assessment-dialog input:not([type=checkbox]),#assessment-dialog select,#assessment-dialog textarea{width:100%;background:#fff;color:#044e3a;border:1px solid #b9cbc3;border-radius:10px;padding:15px 18px;font-size:16px;margin:0;min-height:52px}
+#assessment-dialog select{appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23044e3a' stroke-width='2'%3E%3Cpath d='m5 7 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+#assessment-dialog .assessment-field-label{font-size:14px;font-weight:600;margin:0}
+#assessment-dialog .assessment-choice-grid{display:grid;gap:12px}
+#assessment-dialog .assessment-choice-grid button{background:#fff;color:#044e3a;border:1px solid #bfcec7;border-radius:12px;padding:17px 20px;min-height:58px;transition:background .15s,border-color .15s}
+#assessment-dialog .assessment-choice-grid button::before{content:'';display:inline-block;width:17px;height:17px;border:1.5px solid #92aaa0;border-radius:50%;vertical-align:-3px;margin-right:14px}
+#assessment-dialog .assessment-choice-grid button[aria-pressed=true]{background:#edf9f4;border:2px solid #08745a;padding:16px 19px}
+#assessment-dialog .assessment-choice-grid button[aria-pressed=true]::before{background:#08745a;box-shadow:inset 0 0 0 4px #edf9f4;border-color:#08745a}
+#assessment-dialog .assessment-picker{border:1px solid #b9cbc3;border-radius:12px;overflow:hidden}
+#assessment-dialog .assessment-picker summary{font-size:16px;line-height:1.4;padding:17px 20px;color:#044e3a;border:0}
+#assessment-dialog .assessment-picker[open] summary{border-bottom:1px solid #e0e9e4}
+#assessment-dialog .assessment-checklist{display:grid;padding:8px}
+#assessment-dialog .assessment-check{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;margin:0;font-size:15px;cursor:pointer}
+#assessment-dialog .assessment-check:hover{background:#edf9f4}
+#assessment-dialog input[type=checkbox]{width:20px;height:20px;min-width:20px;accent-color:#08745a;margin:0}
+.assessment-chips{display:flex;gap:8px;flex-wrap:wrap}
+.assessment-chips:empty{display:none}
+#assessment-dialog .assessment-chip{border:0;border-radius:100px;background:#dff5eb;color:#044e3a;font-size:14px;padding:8px 12px}
+#assessment-dialog .assessment-continue,#assessment-dialog .assessment-detail-form .button,#assessment-dialog a.button{background:#08745a;color:#fff;border:0;border-radius:10px;min-height:50px;padding:14px 26px;font-size:16px;font-weight:600;text-align:center;justify-self:end;margin-top:10px}
+#assessment-dialog .assessment-continue:disabled{background:#dbe5e0;color:#6a7c72;opacity:1;cursor:not-allowed}
+#assessment-dialog .assessment-detail-form{background:transparent;padding:0;color:#044e3a}
+#assessment-dialog .assessment-detail-form textarea{margin-bottom:16px}
+#assessment-dialog .assessment-controls{border-top:1px solid #e0e9e4;padding-top:18px;margin-top:24px}
+#assessment-dialog .text-link{color:#476559;border-color:transparent;font-size:14px}
+#assessment-dialog .form-note{color:#566960;font-size:14px}
+#assessment-dialog .answer-summary{border-color:#d7e2de}
+#assessment-dialog :focus-visible{outline:3px solid #12aa8b;outline-offset:3px}
+#assessment-dialog .assessment-masthead :focus-visible{outline-color:white}
+@media(max-width:600px){#assessment-dialog{width:calc(100% - 20px);max-height:94dvh;border-radius:18px}.assessment-masthead{padding:18px 20px}.assessment-masthead .brand{font-size:19px}#assessment-content{padding:24px 22px;min-height:430px}.assessment-progress{gap:8px}.assessment-progress li{font-size:12px}#assessment-dialog .assessment-continue{width:100%}}
