@@ -6,7 +6,7 @@
   <title>A second look at your mortgage | 2econd Chance</title>
   <meta name="description" content="Explore mortgage options in Ontario for self-employed borrowers, business owners and contractors looking to buy, renew or refinance.">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=8">
+  <link rel="stylesheet" href="assets/site.css?v=9">
   <!-- metadata:start -->
   <link rel="canonical" href="https://www.2econdchance.ca/">
   <meta property="og:type" content="website">
@@ -168,20 +168,67 @@
 .agent-header{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;font-size:11px;line-height:1.5;color:white}
 @media(max-width:800px){.mortgage-hero{min-height:auto;gap:30px;padding-block:40px}.mortgage-hero .hero-visual{border-radius:80px 80px 18px 18px}.agent-header{display:block}.agent-header span{display:block}.mortgage-choices button{font-size:13px;padding:10px 13px}}
 @media(prefers-reduced-motion:reduce){.mortgage-choices button{transition:none}}
+
+/* Editorial mortgage homepage */
+.logo{width:62px;height:72px;overflow:visible;mix-blend-mode:normal;color:#fff}
+.logo svg{display:block;width:100%;height:100%}
+.brand{gap:18px;font-weight:600}
+.nav-row{height:104px}
+.agent-header{padding-bottom:12px;font-size:11px}
+.mortgage-hero{display:block;padding-top:64px;padding-bottom:72px}
+.mortgage-hero .hero-copy{max-width:1050px;margin:0 auto 42px;text-align:center}
+.mortgage-hero h1{font-size:clamp(48px,6.4vw,88px);line-height:1.02;letter-spacing:-.065em;margin:14px 0 24px;font-weight:500}
+.mortgage-hero h1 em{font-style:normal;color:#0a9273}
+.mortgage-hero .intro{font-size:21px;max-width:700px;margin:0 auto 14px}
+.mortgage-hero .hero-copy>p:last-child{max-width:680px;margin:0 auto;font-size:15px;line-height:1.7;color:#52665e}
+.hero-stage{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:0;align-items:stretch;border:1px solid #d7e6df;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 24px 65px #044e3a0d}
+.mortgage-hero .hero-visual{position:relative;border-radius:0;box-shadow:none;min-height:480px;overflow:hidden}
+.mortgage-hero .photo-hands{height:100%;width:100%;min-height:480px;border-radius:0;aspect-ratio:auto;background-size:300% 200%}
+.mortgage-hero .photo-caption{left:24px;right:auto;bottom:24px;border-radius:12px;padding:16px 22px;background:#044e3aeb;color:#fff;font-size:19px;max-width:calc(100% - 48px)}
+.hero-goal-card{padding:42px 36px;display:flex;flex-direction:column;justify-content:center}
+.hero-goal-card h2{font-size:38px;line-height:1.12;letter-spacing:-.045em;margin:0 0 16px}
+.hero-goal-card .eyebrow{margin-bottom:15px}
+.hero-goal-card>p:not(.eyebrow){font-size:14px;color:#52665e;margin:0}
+.mortgage-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.mortgage-choices button{border-radius:12px;min-height:72px;padding:16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;background:#f7faf8}
+.mortgage-choices button span{font-size:19px}
+.mortgage-choices button[aria-pressed=true]{background:#044e3a;color:#fff}
+.hero-goal-card .actions{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:0}
+.hero-goal-card .button{width:100%;border-radius:10px}
+.hero-goal-card .text-link{align-self:center;font-size:13px}
+.audience-strip{background:#fff;border-block:1px solid #e0e9e4}
+.section{padding-block:88px}
+.section h2{letter-spacing:-.045em;line-height:1.1}
+.trade-card{border:1px solid #e0e9e4;border-radius:20px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+.trade-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #044e3a12}
+.trade-card .photo{border-radius:0}
+.trade-card>div:last-child{padding:24px}
+.service-grid article{border:1px solid #d7e6df;border-radius:18px;padding:30px;background:#fff}
+.guide-list article{border-radius:16px}
+.faq-items details{border-radius:12px;padding-inline:20px;margin-bottom:10px;border:1px solid #d7e6df}
+#contact form{border-radius:20px}
+:focus-visible{outline-color:#12aa8b}
+@media(max-width:800px){.mortgage-hero{padding-top:38px;padding-bottom:44px}.mortgage-hero h1{font-size:clamp(43px,8vw,64px)}.mortgage-hero .intro{font-size:18px}.hero-stage{grid-template-columns:1fr}.mortgage-hero .hero-visual,.mortgage-hero .photo-hands{min-height:320px;height:320px}.hero-goal-card{padding:28px}.hero-goal-card h2{font-size:34px}.logo{width:48px;height:58px}.nav-row{height:88px}.brand{font-size:19px}.section{padding-block:60px}}
+@media(max-width:480px){.mortgage-hero h1 br{display:none}.hero-goal-card{padding:25px 20px}.mortgage-choices button{padding:12px;font-size:12px}.masthead .brand{gap:10px}.mortgage-hero .hero-copy>p:last-child{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.trade-card{transition:none}.trade-card:hover{transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap nav-row">
-    <a class="brand" href="#home" aria-label="2econd Chance home"><span class="logo" aria-hidden="true"><img src="assets/brand-reference.webp" alt=""></span><span>2econd Chance</span></a>
+    <a class="brand" href="#home" aria-label="2econd Chance home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 55V28c0-3 1-5 3-7L28 6c2-2 5-2 7 0l17 16c2 2 3 4 3 7v24c0 5-3 8-8 8H17c-5 0-8-2-8-6Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M23 29c0-10 18-12 18-1 0 5-4 8-8 12l-9 9h18M17 67h34l6-5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>2econd Chance</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
     <nav id="navigation" aria-label="Main navigation"><a href="#options">Your options</a><a href="#approach">Our approach</a><a href="#guides">Guides</a><a href="#faq">FAQs</a></nav>
     <a class="button button-small nav-cta" href="#contact">Take a second look <span aria-hidden="true">↗</span></a>
   </div>
 <div class="wrap agent-header"><span><strong>Rishi Bulsara</strong> · Mortgage Agent Level 1 · Licence #M26000864</span><span>Premiere Mortgage Centre Inc. · Brokerage Licence #10317</span></div></header>
 <main id="main">
-<section class="hero wrap mortgage-hero" id="home"><div class="hero-copy"><p class="eyebrow">SELF-EMPLOYED MORTGAGES · ONTARIO</p><h1>Your hard work deserves<br>a second look.</h1><p class="intro">You’ve built something real. Your mortgage application should reflect it.</p><p>For business owners, contractors and independent earners, a bank decline can leave plenty of questions. We help you understand your options and find a practical way forward.</p><div class="mortgage-choices" aria-label="Choose your mortgage goal"><button type="button" data-mortgage-choice="Buying a home" aria-pressed="true">Buying a home</button><button type="button" data-mortgage-choice="Renewing my mortgage" aria-pressed="false">Renewing</button><button type="button" data-mortgage-choice="Taking equity out" aria-pressed="false">Refinancing / equity</button><button type="button" data-mortgage-choice="I’m exploring my options" aria-pressed="false">Explore my options</button></div><div class="actions"><a class="button mortgage-main-cta" href="#contact">Take a second look <span aria-hidden="true">↗</span></a><a class="text-link" href="#approach">See how we help <span aria-hidden="true">↓</span></a></div><p class="hero-note">Buying, renewing or refinancing. Start where you are.</p></div><div class="hero-visual"><div class="photo photo-hands" role="img" aria-label="A construction worker offers a colleague a helping hand"></div><div class="photo-caption"><span>A little support.<br>A new way forward.</span><span aria-hidden="true">↗</span></div></div></section>
+<section class="hero wrap mortgage-hero" id="home">
+<div class="hero-copy"><p class="eyebrow">SELF-EMPLOYED MORTGAGES · ONTARIO</p><h1>Your hard work deserves<br><em>a second look.</em></h1><p class="intro">You’ve built something real. Your mortgage application should reflect it.</p><p>For business owners, contractors and independent earners, a bank decline can leave plenty of questions. We help you understand your options and find a practical way forward.</p></div>
+<div class="hero-stage"><div class="hero-visual"><div class="photo photo-hands" role="img" aria-label="A construction worker offers a colleague a helping hand"></div><div class="photo-caption"><span>A little support.<br>A new way forward.</span></div></div>
+<div class="hero-goal-card"><p class="eyebrow">TAKE A SECOND LOOK</p><h2>Where would you<br>like to go next?</h2><p>Buying, renewing or refinancing. Start where you are.</p><div class="mortgage-choices" aria-label="Choose your mortgage goal"><button type="button" data-mortgage-choice="Buying a home" aria-pressed="false">Buying a home <span>↗</span></button><button type="button" data-mortgage-choice="Renewing my mortgage" aria-pressed="false">Renewing <span>↗</span></button><button type="button" data-mortgage-choice="Taking equity out" aria-pressed="false">Refinancing / equity <span>↗</span></button><button type="button" data-mortgage-choice="I’m exploring my options" aria-pressed="false">Explore my options <span>↗</span></button></div><div class="actions"><a class="button mortgage-main-cta" href="#contact">Take a second look <span aria-hidden="true">↗</span></a><a class="text-link" href="#approach">See how we help ↓</a></div></div></div>
+</section>
 <div class="audience-strip"><div class="wrap"><span>Built for people who work for themselves.</span><p>Tradespeople <b>·</b> Contractors <b>·</b> Business owners <b>·</b> Independent professionals</p></div></div>
 <section class="wrap section" id="options"><div class="section-top"><div><p class="eyebrow">MORE THAN A TAX RETURN</p><h2>A different income.<br>A thoughtful approach.</h2></div><p>Your income may arrive through contracts, invoices, dividends or a growing business. We look at the full picture and explain what lenders may consider.</p></div>
 <div class="trade-grid"><article class="trade-card"><div class="photo photo-builders" role="img" aria-label="Construction business owners at a residential building site"></div><div><h3>Construction &amp; contracting</h3><p>Seasonal projects, business expenses and a busy order book. Let’s understand how your income is documented.</p></div></article><article class="trade-card"><div class="photo photo-plumber" role="img" aria-label="A self-employed plumber at work"></div><div><h3>Plumbing &amp; skilled trades</h3><p>Your expertise keeps homes running. We help you prepare the records lenders need to assess your business.</p></div></article><article class="trade-card"><div class="photo photo-electrician" role="img" aria-label="An electrician installing a light fixture"></div><div><h3>Electrical &amp; independent work</h3><p>From service calls to longer contracts, we help make sense of variable income and your borrowing options.</p></div></article></div>
@@ -201,7 +248,7 @@
 </main>
 <footer>
   <div class="wrap footer-top">
-    <a class="brand" href="#home"><span class="logo" aria-hidden="true"><img src="assets/brand-reference.webp" alt=""></span><span>2econd Chance</span></a>
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 55V28c0-3 1-5 3-7L28 6c2-2 5-2 7 0l17 16c2 2 3 4 3 7v24c0 5-3 8-8 8H17c-5 0-8-2-8-6Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M23 29c0-10 18-12 18-1 0 5-4 8-8 12l-9 9h18M17 67h34l6-5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>2econd Chance</span></a>
     <a class="text-link" href="#home">Back to top ↑</a>
   </div>
   <div class="wrap footer-licences">
@@ -220,7 +267,7 @@
   </div>
 </footer>
 <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close" aria-label="Close guide">Close ×</button><p class="eyebrow">SECOND CHANCE GUIDES</p><h2 id="guide-title"></h2><div id="guide-body"></div><a class="button" href="#contact" id="guide-contact">Talk about your options ↗</a></dialog>
-<dialog id="assessment-dialog" aria-labelledby="assessment-title"><div class="assessment-masthead"><span class="brand"><span class="logo" aria-hidden="true"><img src="assets/brand-reference.webp" alt=""></span><span>2econd Chance</span></span><button class="assessment-close dialog-close" aria-label="Close questionnaire">Close ×</button></div><div id="assessment-content"></div></dialog>
+<dialog id="assessment-dialog" aria-labelledby="assessment-title"><div class="assessment-masthead"><span class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 55V28c0-3 1-5 3-7L28 6c2-2 5-2 7 0l17 16c2 2 3 4 3 7v24c0 5-3 8-8 8H17c-5 0-8-2-8-6Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M23 29c0-10 18-12 18-1 0 5-4 8-8 12l-9 9h18M17 67h34l6-5" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>2econd Chance</span></span><button class="assessment-close dialog-close" aria-label="Close questionnaire">Close ×</button></div><div id="assessment-content"></div></dialog>
 <script src="assets/assessment.js?v=6" defer></script><script src="assets/site.js?v=3" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
