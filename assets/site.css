@@ -102,3 +102,32 @@ html { scroll-padding-top: 180px; }
   html { scroll-padding-top: 185px; }
   .nav-row nav { top: 80px; z-index: 1; }
 }
+
+/* White contact section with readable emerald text and controls. */
+#contact {
+  background: #fff;
+  color: var(--green);
+  --border: rgba(4, 78, 58, .22);
+}
+#contact form {
+  background: #fff;
+  color: var(--green);
+  border: 1px solid var(--border);
+  --border: rgba(4, 78, 58, .22);
+}
+#contact .email-link,
+#contact .text-link {
+  border-bottom-color: var(--green);
+}
+#contact input,
+#contact textarea,
+#contact select {
+  background: #fff;
+  color: var(--green);
+  border-color: rgba(4, 78, 58, .45);
+}
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: var(--green);
+}
+#contact :focus-visible { outline-color: var(--green); }
