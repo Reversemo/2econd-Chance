@@ -1,12 +1,16 @@
 // The question text, options and branching rules can be edited here.
 const mortgageQuestions = {
+  selfEmployed: { title: 'Are you self-employed?', options: ['Yes', 'No'] },
+  trade: { title: 'What type of self-employed work do you do?', options: ['Construction', 'Plumbing', 'Electrician', 'Contractor', 'Other'] },
+  salaried: { title: 'Are you a salaried employee?', options: ['Yes', 'No'] },
+  employmentLength: { title: 'How long have you been with your current employer?', options: ['Less than 3 months', '3–12 months', '1–2 years', 'More than 2 years'] },
+  incomeType: { title: 'How do you earn your income?', options: ['Hourly employment', 'Contract or freelance work', 'Retirement income', 'Other or a mix of income sources'] },
   goal: { title: 'What would you like a second look at?', options: ['Buying a home', 'Renewing my mortgage', 'Taking equity out', 'Consolidating debt', 'I’m exploring my options'] },
   ownership: { title: 'Do you currently own a property?', options: ['Yes, I own a property', 'No, I’m working toward buying', 'I’m buying with someone who owns'] },
   purchase: { title: 'What stage are you at with buying?', options: ['Planning and saving', 'Looking at properties', 'I have a property in mind', 'I have an accepted offer'] },
   equity: { title: 'What would you like the funds to help with?', options: ['Renovations or repairs', 'Business needs', 'Another property', 'A major expense', 'A few different goals'] },
   debt: { title: 'What would you like to simplify?', options: ['Credit cards or lines of credit', 'Loans or other monthly payments', 'Both', 'I’d like help reviewing everything'] },
   renewal: { title: 'When does your mortgage renew?', options: ['Within 3 months', 'In 3–6 months', 'More than 6 months away', 'I’m not sure yet'] },
-  work: { title: 'How do you earn your income?', options: ['Self-employed or business owner', 'Contract or freelance work', 'Employed with a salary or hourly pay', 'Retirement or other income', 'A mix of income sources'] },
   concern: { title: 'What feels like the biggest question?', options: ['How my income will be assessed', 'My credit history', 'Payments and borrowing costs', 'A previous bank decline', 'Understanding the options'] },
   timing: { title: 'When would you like to move forward?', options: ['As soon as possible', 'Within 3 months', 'In 3–6 months', 'I’m planning ahead'] }
 };
@@ -21,7 +25,14 @@ function assessmentPath() {
   if (goal === 'Renewing my mortgage') branch = ['renewal'];
   if (goal === 'Taking equity out') branch = ['equity'];
   if (goal === 'Consolidating debt') branch = ['debt'];
-  return ['goal', 'ownership', ...branch, 'work', 'concern', 'timing'];
+  const employment = ['selfEmployed'];
+  if (assessmentAnswers.selfEmployed === 'Yes') employment.push('trade');
+  if (assessmentAnswers.selfEmployed === 'No') {
+    employment.push('salaried');
+    if (assessmentAnswers.salaried === 'Yes') employment.push('employmentLength');
+    if (assessmentAnswers.salaried === 'No') employment.push('incomeType');
+  }
+  return [...employment, 'goal', 'ownership', ...branch, 'concern', 'timing'];
 }
 function assessmentSummary() {
   const goal = assessmentAnswers.goal;
@@ -79,6 +90,10 @@ function renderAssessment() {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
       button.setAttribute('aria-pressed', String(assessmentAnswers[key] === answer));
       button.addEventListener('click', () => {
+        // Clear dependent answers when an earlier choice changes.
+        if (assessmentAnswers[key] !== answer) {
+          path.slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
+        }
         assessmentAnswers[key] = answer;
         assessmentStep += 1;
         renderAssessment();
