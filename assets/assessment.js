@@ -1,10 +1,26 @@
 // The question text, options and branching rules can be edited here.
 const mortgageQuestions = {
-  selfEmployed: { title: 'Are you self-employed?', options: ['Yes', 'No'] },
-  trade: { title: 'What type of self-employed work do you do?', options: ['Construction', 'Plumbing', 'Electrician', 'Contractor', 'Other'] },
-  salaried: { title: 'Are you a salaried employee?', options: ['Yes', 'No'] },
-  employmentLength: { title: 'How long have you been with your current employer?', options: ['Less than 3 months', '3–12 months', '1–2 years', 'More than 2 years'] },
-  incomeType: { title: 'How do you earn your income?', options: ['Hourly employment', 'Contract or freelance work', 'Retirement income', 'Other or a mix of income sources'] },
+  selfEmployed: {"title":"Do you own a business or work for yourself?","options":["Yes","No"]},
+  taxReflects: {"title":"Do your tax returns reflect what your business currently earns?","options":["Yes","No or unsure"]},
+  consistentIncome: {"title":"Has that income been reasonably consistent?","options":["Yes","No"]},
+  businessPay: {"title":"How do you receive the income?","options":["Business profit","Salary","Dividends","A combination"]},
+  incomeChange: {"title":"What changed?","options":["Growth","Seasonality","A slow period","A new business","Other or unsure"]},
+  bankStatements: {"title":"Can you provide business bank statements?","options":["Yes","No or incomplete"]},
+  explainDeposits: {"title":"Can deposits and business expenses be explained?","help":"For example, through invoices, contracts and financial records.","options":["Yes","Partly","No or unsure"]},
+  otherRecords: {"title":"What other records are available?","type":"multiple","options":["Tax returns","Financial statements","Invoices","Contracts","None available yet","I’m not sure"]},
+  trade: {"title":"What type of self-employed work do you do?","options":["Construction","Plumbing","Electrician","Contractor","Other"]},
+  salaried: {"title":"Are you a salaried employee?","options":["Yes","No"]},
+  companyOwnership: {"title":"Do you own part of the company paying your salary?","options":["No","Yes"]},
+  permanentPosition: {"title":"Is your position permanent and past probation?","options":["Yes","No or unsure"]},
+  baseSalary: {"title":"Is your base salary enough for the application, or do you also need bonus, overtime or other income?","help":"If you have not reviewed your borrowing needs yet, choose “I’m not sure”.","options":["Base salary only","Include bonus, overtime or other income","I’m not sure"]},
+  employmentHistory: {"title":"What are your start date, probation end date and previous employment history?","type":"text","help":"An approximate overview is enough for now. Please leave out account numbers and identification details."},
+  ownerPay: {"title":"How are you paid?","options":["Salary","Dividends","Both"]},
+  ownerRecords: {"title":"What business and personal income records can you provide?","type":"multiple","options":["Personal tax returns and Notices of Assessment","Corporate tax returns or financial statements","Pay stubs or T4 slips","Business bank statements","None available yet","I’m not sure"]},
+  incomeType: {"title":"How do you earn your income?","options":["Hourly, commission or contract","Pension or other income"]},
+  guaranteedIncome: {"title":"Are your hours or payments guaranteed?","options":["Yes","No","Partly or unsure"]},
+  earningsRecords: {"title":"What records show your guaranteed income and your variable earnings history?","type":"multiple","options":["Employment letter or contract","Recent pay stubs","T4 slips or tax returns","Bank statements showing income deposits","None available yet","I’m not sure"]},
+  incomeDuration: {"title":"Is this income ongoing or time-limited?","options":["Ongoing","Time-limited","I’m not sure"]},
+  durationRecords: {"title":"What documents confirm the amount, source and expected duration?","type":"multiple","options":["Pension or benefit statements","Award letter or payment agreement","Rental agreements and supporting records","Tax returns or Notices of Assessment","Bank statements showing deposits","None available yet","I’m not sure"]},
   goal: { title: 'What would you like a second look at?', options: ['Buying a home', 'Renewing my mortgage', 'Taking equity out', 'Consolidating debt', 'I’m exploring my options'] },
   ownership: { title: 'Do you currently own a property?', options: ['Yes, I own a property', 'No, I’m working toward buying', 'I’m buying with someone who owns'] },
   purchase: { title: 'What stage are you at with buying?', options: ['Planning and saving', 'Looking at properties', 'I have a property in mind', 'I have an accepted offer'] },
@@ -25,12 +41,38 @@ function assessmentPath() {
   if (goal === 'Renewing my mortgage') branch = ['renewal'];
   if (goal === 'Taking equity out') branch = ['equity'];
   if (goal === 'Consolidating debt') branch = ['debt'];
+  const a = assessmentAnswers;
   const employment = ['selfEmployed'];
-  if (assessmentAnswers.selfEmployed === 'Yes') employment.push('trade');
-  if (assessmentAnswers.selfEmployed === 'No') {
+  if (a.selfEmployed === 'Yes') {
+    employment.push('taxReflects');
+    if (a.taxReflects === 'Yes') {
+      employment.push('consistentIncome');
+      if (a.consistentIncome === 'Yes') employment.push('businessPay');
+      if (a.consistentIncome === 'No') employment.push('incomeChange');
+    }
+    if (a.taxReflects === 'No or unsure') {
+      employment.push('bankStatements');
+      if (a.bankStatements === 'Yes') employment.push('explainDeposits');
+      if (a.bankStatements === 'No or incomplete') employment.push('otherRecords');
+    }
+    employment.push('trade');
+  }
+  if (a.selfEmployed === 'No') {
     employment.push('salaried');
-    if (assessmentAnswers.salaried === 'Yes') employment.push('employmentLength');
-    if (assessmentAnswers.salaried === 'No') employment.push('incomeType');
+    if (a.salaried === 'Yes') {
+      employment.push('companyOwnership');
+      if (a.companyOwnership === 'Yes') employment.push('ownerPay', 'ownerRecords');
+      if (a.companyOwnership === 'No') {
+        employment.push('permanentPosition');
+        if (a.permanentPosition === 'Yes') employment.push('baseSalary');
+        if (a.permanentPosition === 'No or unsure') employment.push('employmentHistory');
+      }
+    }
+    if (a.salaried === 'No') {
+      employment.push('incomeType');
+      if (a.incomeType === 'Hourly, commission or contract') employment.push('guaranteedIncome', 'earningsRecords');
+      if (a.incomeType === 'Pension or other income') employment.push('incomeDuration', 'durationRecords');
+    }
   }
   return [...employment, 'goal', 'ownership', ...branch, 'concern', 'timing'];
 }
@@ -49,12 +91,23 @@ function assessmentSummary() {
   };
   return results[goal];
 }
+function answerText(value) {
+  return Array.isArray(value) ? value.join(', ') : value;
+}
+function advanceAssessment(key, answer) {
+  if (JSON.stringify(assessmentAnswers[key]) !== JSON.stringify(answer)) {
+    assessmentPath().slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
+  }
+  assessmentAnswers[key] = answer;
+  assessmentStep += 1;
+  renderAssessment();
+}
 function renderAssessment() {
   const path = assessmentPath();
   assessmentContent.replaceChildren();
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
-  eyebrow.textContent = assessmentStep < path.length ? `YOUR SECOND LOOK · ${assessmentStep + 1} OF ${path.length}` : 'YOUR STARTING POINT';
+  eyebrow.textContent = assessmentStep < path.length ? `YOUR SECOND LOOK · QUESTION ${assessmentStep + 1}` : 'YOUR STARTING POINT';
   assessmentContent.append(eyebrow);
   const title = document.createElement('h2');
   title.id = 'assessment-title';
@@ -70,7 +123,7 @@ function renderAssessment() {
     list.className = 'answer-summary';
     path.forEach(key => {
       const term = document.createElement('dt'); term.textContent = mortgageQuestions[key].title;
-      const value = document.createElement('dd'); value.textContent = assessmentAnswers[key];
+      const value = document.createElement('dd'); value.textContent = answerText(assessmentAnswers[key]);
       list.append(term, value);
     });
     assessmentContent.append(list);
@@ -78,28 +131,57 @@ function renderAssessment() {
     caveat.textContent = 'This summary is a starting point for a conversation. It does not determine eligibility, available equity or mortgage approval. A full review and lender assessment are required.';
     assessmentContent.append(caveat);
     const email = document.createElement('a'); email.className = 'button'; email.textContent = 'Email your summary ↗';
-    const responses = path.map(key => `${mortgageQuestions[key].title}\n${assessmentAnswers[key]}`).join('\n\n');
+    const responses = path.map(key => `${mortgageQuestions[key].title}\n${answerText(assessmentAnswers[key])}`).join('\n\n');
     email.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent('My Second Chance mortgage summary')}&body=${encodeURIComponent('Hello Rishi,\n\nI would like to discuss my options. Here is my questionnaire summary.\n\n'+responses+'\n\nMy name:\nBest way to reach me:\n')}`;
     assessmentContent.append(email);
     const note = document.createElement('p');note.className='form-note';note.textContent='Opens an email draft for you to review and send. Your answers stay in this browser until you choose to share them.';assessmentContent.append(note);
   } else {
     const key = path[assessmentStep];
-    title.textContent = mortgageQuestions[key].title;
+    const question = mortgageQuestions[key];
+    title.textContent = question.title;
+    if (question.help || question.type === 'multiple') {
+      const help = document.createElement('p'); help.className = 'assessment-help';
+      help.textContent = question.help || 'Select all that apply, then continue. No document upload is needed here.';
+      assessmentContent.append(help);
+    }
     const options = document.createElement('div'); options.className = 'assessment-options';
-    mortgageQuestions[key].options.forEach(answer => {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
-      button.setAttribute('aria-pressed', String(assessmentAnswers[key] === answer));
-      button.addEventListener('click', () => {
-        // Clear dependent answers when an earlier choice changes.
-        if (assessmentAnswers[key] !== answer) {
-          path.slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
-        }
-        assessmentAnswers[key] = answer;
-        assessmentStep += 1;
-        renderAssessment();
+    if (question.type === 'text') {
+      const form = document.createElement('form'); form.className = 'assessment-detail-form';
+      const label = document.createElement('label'); label.htmlFor = 'assessment-detail'; label.textContent = 'Your employment overview';
+      const input = document.createElement('textarea'); input.id = 'assessment-detail';
+      input.rows = 4; input.maxLength = 1500; input.required = true;
+      input.placeholder = 'Start date, probation end date (if known), and previous work…';
+      input.value = assessmentAnswers[key] === 'I’m not sure' ? '' : (assessmentAnswers[key] || '');
+      const next = document.createElement('button'); next.type = 'submit'; next.className = 'button'; next.textContent = 'Continue';
+      form.addEventListener('submit', event => { event.preventDefault(); if (input.value.trim()) advanceAssessment(key, input.value.trim()); });
+      form.append(label, input, next); options.append(form);
+      const unsure = document.createElement('button'); unsure.type = 'button'; unsure.textContent = 'I’m not sure';
+      unsure.addEventListener('click', () => advanceAssessment(key, 'I’m not sure')); options.append(unsure);
+    } else if (question.type === 'multiple') {
+      let selected = Array.isArray(assessmentAnswers[key]) ? [...assessmentAnswers[key]] : [];
+      const buttons = [];
+      const next = document.createElement('button'); next.type = 'button'; next.className = 'button assessment-continue'; next.textContent = 'Continue';
+      const refresh = () => { buttons.forEach(button => button.setAttribute('aria-pressed', String(selected.includes(button.textContent)))); next.disabled = selected.length === 0; };
+      question.options.forEach(answer => {
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
+        button.addEventListener('click', () => {
+          if (selected.includes(answer)) selected = selected.filter(value => value !== answer);
+          else if (answer === 'None available yet' || answer === 'I’m not sure') selected = [answer];
+          else selected = [...selected.filter(value => value !== 'None available yet' && value !== 'I’m not sure'), answer];
+          refresh();
+        });
+        buttons.push(button); options.append(button);
       });
-      options.append(button);
-    });
+      next.addEventListener('click', () => { if (selected.length) advanceAssessment(key, selected); });
+      refresh(); options.append(next);
+    } else {
+      question.options.forEach(answer => {
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
+        button.setAttribute('aria-pressed', String(assessmentAnswers[key] === answer));
+        button.addEventListener('click', () => advanceAssessment(key, answer));
+        options.append(button);
+      });
+    }
     assessmentContent.append(options);
   }
   const controls = document.createElement('div'); controls.className = 'assessment-controls';
