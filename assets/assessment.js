@@ -105,6 +105,16 @@ function advanceAssessment(key, answer) {
 function renderAssessment() {
   const path = assessmentPath();
   assessmentContent.replaceChildren();
+  const keyNow = path[assessmentStep];
+  const stage = assessmentStep === path.length ? 3 : keyNow === 'goal' ? 1 : ['ownership','purchase','equity','debt','renewal','concern','timing'].includes(keyNow) ? 2 : 0;
+  const progress = document.createElement('ol'); progress.className = 'assessment-progress'; progress.setAttribute('aria-label', 'Questionnaire progress');
+  ['Income', 'Your goal', 'Property', 'Review'].forEach((label, index) => {
+    const item = document.createElement('li'); item.textContent = label;
+    item.className = index < stage ? 'complete' : index === stage ? 'current' : '';
+    if (index === stage) item.setAttribute('aria-current', 'step');
+    progress.append(item);
+  });
+  assessmentContent.append(progress);
   const eyebrow = document.createElement('p');
   eyebrow.className = 'eyebrow';
   eyebrow.textContent = assessmentStep < path.length ? `YOUR SECOND LOOK · QUESTION ${assessmentStep + 1}` : 'YOUR STARTING POINT';
@@ -130,7 +140,7 @@ function renderAssessment() {
     const caveat = document.createElement('p'); caveat.className = 'form-note';
     caveat.textContent = 'This summary is a starting point for a conversation. It does not determine eligibility, available equity or mortgage approval. A full review and lender assessment are required.';
     assessmentContent.append(caveat);
-    const email = document.createElement('a'); email.className = 'button'; email.textContent = 'Email your summary ↗';
+    const email = document.createElement('a'); email.className = 'button'; email.textContent = 'Email your summary';
     const responses = path.map(key => `${mortgageQuestions[key].title}\n${answerText(assessmentAnswers[key])}`).join('\n\n');
     email.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent('My Second Chance mortgage summary')}&body=${encodeURIComponent('Hello Rishi,\n\nI would like to discuss my options. Here is my questionnaire summary.\n\n'+responses+'\n\nMy name:\nBest way to reach me:\n')}`;
     assessmentContent.append(email);
@@ -159,28 +169,76 @@ function renderAssessment() {
       unsure.addEventListener('click', () => advanceAssessment(key, 'I’m not sure')); options.append(unsure);
     } else if (question.type === 'multiple') {
       let selected = Array.isArray(assessmentAnswers[key]) ? [...assessmentAnswers[key]] : [];
-      const buttons = [];
+      const picker = document.createElement('details'); picker.className = 'assessment-picker';
+      const trigger = document.createElement('summary'); trigger.textContent = 'Select available records';
+      const chips = document.createElement('div'); chips.className = 'assessment-chips'; chips.setAttribute('aria-live','polite');
+      const menu = document.createElement('div'); menu.className = 'assessment-checklist';
+      const inputs = [];
       const next = document.createElement('button'); next.type = 'button'; next.className = 'button assessment-continue'; next.textContent = 'Continue';
-      const refresh = () => { buttons.forEach(button => button.setAttribute('aria-pressed', String(selected.includes(button.textContent)))); next.disabled = selected.length === 0; };
+      const refresh = () => {
+        inputs.forEach(input => { input.checked = selected.includes(input.value); });
+        trigger.textContent = selected.length ? selected.length + (selected.length === 1 ? ' record selected' : ' records selected') : 'Select available records';
+        chips.replaceChildren();
+        selected.forEach(answer => {
+          const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'assessment-chip'; chip.textContent = answer + ' ×';
+          chip.setAttribute('aria-label', 'Remove ' + answer);
+          chip.addEventListener('click', () => { selected = selected.filter(v => v !== answer); refresh(); });
+          chips.append(chip);
+        });
+        next.disabled = selected.length === 0;
+      };
       question.options.forEach(answer => {
-        const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
-        button.addEventListener('click', () => {
-          if (selected.includes(answer)) selected = selected.filter(value => value !== answer);
+        const label = document.createElement('label'); label.className = 'assessment-check';
+        const input = document.createElement('input'); input.type = 'checkbox'; input.value = answer;
+        const text = document.createElement('span'); text.textContent = answer;
+        input.addEventListener('change', () => {
+          if (!input.checked) selected = selected.filter(value => value !== answer);
           else if (answer === 'None available yet' || answer === 'I’m not sure') selected = [answer];
           else selected = [...selected.filter(value => value !== 'None available yet' && value !== 'I’m not sure'), answer];
           refresh();
         });
-        buttons.push(button); options.append(button);
+        inputs.push(input); label.append(input, text); menu.append(label);
       });
+      picker.append(trigger, menu);
       next.addEventListener('click', () => { if (selected.length) advanceAssessment(key, selected); });
-      refresh(); options.append(next);
+      refresh(); options.append(chips, picker, next);
     } else {
-      question.options.forEach(answer => {
-        const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
-        button.setAttribute('aria-pressed', String(assessmentAnswers[key] === answer));
-        button.addEventListener('click', () => advanceAssessment(key, answer));
-        options.append(button);
-      });
+      let selected = assessmentAnswers[key] || '';
+      const next = document.createElement('button'); next.type = 'button'; next.className = 'button assessment-continue'; next.textContent = 'Continue'; next.disabled = !selected;
+      if (question.options.length > 3 || ['trade','incomeType','businessPay','ownerPay','incomeDuration'].includes(key)) {
+        const label = document.createElement('label'); label.htmlFor = 'assessment-select'; label.className = 'assessment-field-label'; label.textContent = 'Choose your answer';
+        const select = document.createElement('select'); select.id = 'assessment-select'; select.setAttribute('aria-labelledby','assessment-title');
+        const fill = filter => {
+          select.replaceChildren();
+          const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Select an option'; placeholder.disabled = true; select.append(placeholder);
+          question.options.filter(answer => !filter || answer.toLowerCase().includes(filter.toLowerCase()) || answer === selected).forEach(answer => {
+            const option = document.createElement('option'); option.value = answer; option.textContent = answer; select.append(option);
+          });
+          select.value = selected;
+        };
+        if (key === 'trade') {
+          const searchLabel = document.createElement('label'); searchLabel.htmlFor = 'assessment-search'; searchLabel.className = 'assessment-field-label'; searchLabel.textContent = 'Search your trade or profession';
+          const search = document.createElement('input'); search.type = 'search'; search.id = 'assessment-search'; search.placeholder = 'Search your trade or profession';
+          search.addEventListener('input', () => fill(search.value.trim())); options.append(searchLabel, search);
+        }
+        fill('');
+        select.addEventListener('change', () => { selected = select.value; next.disabled = !selected; });
+        options.append(label, select);
+      } else {
+        const choices = document.createElement('div'); choices.className = 'assessment-choice-grid';
+        const buttons = [];
+        question.options.forEach(answer => {
+          const button = document.createElement('button'); button.type = 'button'; button.textContent = answer;
+          button.setAttribute('aria-pressed', String(selected === answer));
+          button.addEventListener('click', () => {
+            selected = answer; buttons.forEach(b => b.setAttribute('aria-pressed', String(b.textContent === selected))); next.disabled = false;
+          });
+          buttons.push(button); choices.append(button);
+        });
+        options.append(choices);
+      }
+      next.addEventListener('click', () => { if (selected) advanceAssessment(key, selected); });
+      options.append(next);
     }
     assessmentContent.append(options);
   }
