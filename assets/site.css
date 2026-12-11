@@ -67,73 +67,15 @@ dialog :focus-visible,
   #contact { padding-inline: 20px; }
 }
 
-.masthead .nav-row {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
-  min-height: 100px;
-  height: auto;
-  gap: 0 clamp(16px, 2.4vw, 36px);
-  padding-top: 16px;
-}
-.header-credentials {
-  font-size: 12px;
+.nav-row nav a, .nav-cta { white-space: nowrap; }
+.agent-disclosure {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
   line-height: 1.5;
 }
-.header-credentials strong {
-  font-size: 13px;
-  font-weight: 600;
-}
-.header-credentials p { margin: 2px 0 0; }
-.header-brokerage {
-  grid-column: 1 / -1;
-  text-align: end;
-  border-top: 1px solid var(--border);
-  margin-top: 16px;
-  padding-block: 10px;
-}
-html { scroll-padding-top: 170px; }
-.approach-visual { top: 185px; }
-
-@media (max-width: 1000px) {
-  .masthead .nav-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 10px 16px;
-    padding-block: 8px 12px;
-  }
-  .nav-row .brand { grid-area: 1 / 1; }
-  .nav-row .menu-toggle {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    grid-area: 1 / 2;
-    justify-self: end;
-    min-height: 44px;
-    padding: 0 4px;
-    background: transparent;
-  }
-  .nav-row .nav-cta { display: none; }
-  .nav-row nav {
-    display: none;
-    position: absolute;
-    inset: 100% 0 auto;
-    margin: 0;
-    padding: 16px 20px;
-    flex-direction: column;
-    background: var(--dark);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-row nav.open { display: flex; }
-  .header-agent { grid-area: 2 / 1; }
-  .header-brokerage {
-    grid-area: 2 / 2;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-  .header-credentials { font-size: 10px; }
-  .header-credentials strong { font-size: 11px; }
-  html { scroll-padding-top: 155px; }
-}
+.agent-disclosure strong { font-size: 14px; }
+.agent-disclosure p { margin: 2px 0 0; }
 
 /* White contact section with readable emerald text and controls. */
 #contact {
