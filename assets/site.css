@@ -66,3 +66,39 @@ dialog :focus-visible,
 @media (max-width: 760px) {
   #contact { padding-inline: 20px; }
 }
+
+/* Agent and brokerage identification remains visible in the header. */
+.header-credentials {
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  background: var(--green);
+  color: #fff;
+}
+.header-credentials-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+  padding-block: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.header-credentials strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.header-credentials p { margin: 2px 0 0; }
+html { scroll-padding-top: 180px; }
+.approach-visual { top: 195px; }
+@media (max-width: 760px) {
+  .header-credentials-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding-block: 10px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .header-credentials strong { font-size: 11px; }
+  html { scroll-padding-top: 185px; }
+  .nav-row nav { top: 80px; z-index: 1; }
+}
