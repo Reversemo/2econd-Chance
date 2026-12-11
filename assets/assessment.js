@@ -142,7 +142,7 @@ function renderAssessment() {
     assessmentContent.append(caveat);
     const email = document.createElement('a'); email.className = 'button'; email.textContent = 'Email your summary';
     const responses = path.map(key => `${mortgageQuestions[key].title}\n${answerText(assessmentAnswers[key])}`).join('\n\n');
-    email.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent('My Second Chance mortgage summary')}&body=${encodeURIComponent('Hello Rishi,\n\nI would like to discuss my options. Here is my questionnaire summary.\n\n'+responses+'\n\nMy name:\nBest way to reach me:\n')}`;
+    email.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent('My 2econd Chance mortgage summary')}&body=${encodeURIComponent('Hello Rishi,\n\nI would like to discuss my options. Here is my questionnaire summary.\n\n'+responses+'\n\nMy name:\nBest way to reach me:\n')}`;
     assessmentContent.append(email);
     const note = document.createElement('p');note.className='form-note';note.textContent='Opens an email draft for you to review and send. Your answers stay in this browser until you choose to share them.';assessmentContent.append(note);
   } else {

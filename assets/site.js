@@ -15,7 +15,7 @@ document.querySelectorAll('[data-interest]').forEach(link => link.addEventListen
 document.querySelector('#inquiry-form').addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  const subject = `Second Chance inquiry — ${data.get('interest')}`;
+  const subject = `2econd Chance inquiry — ${data.get('interest')}`;
   const body = `Hello Rishi,\n\nI would like help with ${data.get('interest').toLowerCase()}.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}\n\nThank you.`;
   window.location.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   document.querySelector('#form-status').textContent = 'Your email draft is ready. Review it in your email app and send it when you’re ready. You can also email yes@2econdchance.ca directly.';

@@ -1,6 +1,6 @@
 # 2econd-Chance
 
-Static website for Second Chance Mortgages in Ontario. Serve the repository root with `python3 -m http.server 3000` for local development. The site uses plain HTML and CSS, with no runtime package dependencies.
+Static website for 2econd Chance Mortgages in Ontario. Serve the repository root with `python3 -m http.server 3000` for local development. The site uses plain HTML and CSS, with no runtime package dependencies.
 
 ## Content and search metadata
 
