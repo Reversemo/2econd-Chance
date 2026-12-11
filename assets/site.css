@@ -131,3 +131,13 @@ html { scroll-padding-top: 180px; }
   color: var(--green);
 }
 #contact :focus-visible { outline-color: var(--green); }
+
+/* Branching income assessment controls. */
+.assessment-help{font-size:16px;line-height:1.6}
+.assessment-detail-form{padding:0;background:transparent;border:0}
+.assessment-detail-form label{display:block;font-size:16px;margin-bottom:12px}
+.assessment-detail-form textarea{width:100%;box-sizing:border-box;min-height:130px;margin-bottom:16px;font:inherit;line-height:1.5}
+.assessment-options .assessment-continue,.assessment-detail-form .button{background:var(--teal);color:#fff;text-align:center}
+.assessment-options button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#assessment-dialog .answer-summary dt{font-size:14px}
+#assessment-dialog .answer-summary dd{font-size:16px}
