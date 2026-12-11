@@ -14,11 +14,12 @@ document.querySelectorAll('[data-interest]').forEach(link => link.addEventListen
 }));
 document.querySelector('#inquiry-form').addEventListener('submit', event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = `2econd Chance inquiry — ${data.get('interest')}`;
-  const body = `Hello Rishi,\n\nI would like help with ${data.get('interest').toLowerCase()}.\n\nName: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}\n\nThank you.`;
-  window.location.href = `mailto:yes@2econdchance.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.querySelector('#form-status').textContent = 'Your email draft is ready. Review it in your email app and send it when you’re ready. You can also email yes@2econdchance.ca directly.';
+  if (captureSaved) { assessmentAnswers = {}; assessmentStep = 0; captureSaved = null; captureContact.consent = false; captureStartedAt = Date.now(); }
+  captureContact.name = document.querySelector('#name').value;
+  captureContact.email = document.querySelector('#email').value;
+  assessmentAnswers.goal = {'Buying a home': 'Buying a home', 'Renewing a mortgage': 'Renewing my mortgage', 'Refinancing': 'Taking equity out', 'Understanding my options after a decline': 'I’m exploring my options'}[document.querySelector('#interest').value];
+  captureRequest = null;
+  openAssessment();
 });
 const guides = {
   income: {title: 'Your business is more than one number.', body: '<p>Self-employed income can include salary, dividends, contract payments or business profits. Lenders use their own rules to calculate qualifying income, so the first step is understanding the records behind it.</p><h3>Have these ready</h3><ul><li>Recent personal tax returns and Notices of Assessment.</li><li>Business financial statements and bank statements, where requested.</li><li>Business registration and an overview of how long you have operated.</li><li>A summary of debts, down payment or available home equity.</li></ul><h3>Explain what has changed</h3><p>A recent growth period, seasonal work or a change in pay structure may need supporting documents. Explain those changes clearly. Business expenses and retained earnings are assessed according to the lender’s criteria.</p><p>We can help you understand which documents apply to your circumstances and what an available lender may consider.</p>'},
@@ -37,3 +38,4 @@ document.querySelector('.dialog-close').addEventListener('click', () => dialog.c
 document.querySelector('#guide-contact').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {if (event.target === dialog) {const bounds = dialog.getBoundingClientRect();if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();}});
 document.querySelector('#year').textContent = new Date().getFullYear();
+
