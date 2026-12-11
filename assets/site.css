@@ -8,3 +8,61 @@
 /* Trim the reference image edge while preserving the supplied logo. */
 .logo{clip-path:inset(3px 0 0)}
 .photo-caption>span:last-child{font-family:Arial,sans-serif}
+
+/* White main canvas, with emerald framing at the beginning and end. */
+body {
+  background: #fff;
+  color: var(--green);
+  --border: rgba(4, 78, 58, .22);
+}
+.service-section,
+.commitment,
+.faq-section {
+  background: #fff;
+}
+.text-link {
+  border-bottom-color: rgba(4, 78, 58, .55);
+}
+.text-link:hover {
+  border-bottom-color: var(--green);
+}
+.button,
+.photo-caption,
+.masthead,
+footer,
+dialog,
+form,
+#contact {
+  color: #fff;
+  --border: rgba(235, 250, 242, .25);
+}
+.masthead .text-link,
+footer .text-link,
+dialog .text-link,
+#contact .text-link {
+  border-bottom-color: rgba(255, 255, 255, .55);
+}
+#contact {
+  width: 100%;
+  margin: 0;
+  background: var(--green);
+  padding-inline: max(48px, calc((100% - 1240px) / 2));
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline-color: var(--green);
+}
+.masthead a:focus-visible,
+.masthead button:focus-visible,
+footer a:focus-visible,
+dialog :focus-visible,
+#contact :focus-visible {
+  outline-color: #fff;
+}
+@media (max-width: 1050px) {
+  #contact { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  #contact { padding-inline: 20px; }
+}
