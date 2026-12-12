@@ -21,11 +21,22 @@ const mortgageQuestions = {
   earningsRecords: {"title":"What records show your guaranteed income and your variable earnings history?","type":"multiple","options":["Employment letter or contract","Recent pay stubs","T4 slips or tax returns","Bank statements showing income deposits","None available yet","I’m not sure"]},
   incomeDuration: {"title":"Is this income ongoing or time-limited?","options":["Ongoing","Time-limited","I’m not sure"]},
   durationRecords: {"title":"What documents confirm the amount, source and expected duration?","type":"multiple","options":["Pension or benefit statements","Award letter or payment agreement","Rental agreements and supporting records","Tax returns or Notices of Assessment","Bank statements showing deposits","None available yet","I’m not sure"]},
+  exploreHomeOwner: {"title": "Do you own your own home?", "options": ["Yes", "No"]},
+  exploreEquityUse: {"title": "Would you like to refinance and use that equity for any of these goals?", "type": "multiple", "help": "Select any goals you would like to discuss.", "options": ["A down payment on my granddaughter’s condo", "In-home care", "Renovations", "An income-producing investment", "A vacation", "No, not at this time", "I’m not sure"], "exclusiveOptions": ["No, not at this time", "I’m not sure"]},
+  exploreBuyingSoon: {"title": "Are you looking to buy a home in the near future?", "options": ["Yes", "No"]},
   goal: { title: 'What would you like a second look at?', options: ['Buying a home', 'Renewing my mortgage', 'Taking equity out', 'Consolidating debt', 'I’m exploring my options'] },
+  purchaseTiming: {"title": "When are you buying?", "options": ["Within 3 months", "In 3–6 months", "In 6–12 months", "More than a year away", "I’m not sure yet"]},
+  purchaseValue: {"title": "What is the value of the new home?", "help": "Choose the estimated purchase price in Canadian dollars.", "options": ["Under $500,000", "$500,000–$749,999", "$750,000–$999,999", "$1,000,000–$1,499,999", "$1,500,000–$1,999,999", "$2,000,000 or more", "I’m not sure yet"]},
+  firstHome: {"title": "Is this your first home?", "options": ["Yes", "No", "I’m not sure"]},
   ownership: { title: 'Do you currently own a property?', options: ['Yes, I own a property', 'No, I’m working toward buying', 'I’m buying with someone who owns'] },
   purchase: { title: 'What stage are you at with buying?', options: ['Planning and saving', 'Looking at properties', 'I have a property in mind', 'I have an accepted offer'] },
+  equityAmount: {"title": "How much are you looking to take out?", "type": "number", "fieldLabel": "Amount you would like to access (CAD)", "placeholder": "For example, 100000"},
+  propertyValue: {"title": "What is the approximate value of your home today?", "type": "number", "fieldLabel": "Estimated current property value (CAD)", "placeholder": "For example, 850000"},
   equity: { title: 'What would you like the funds to help with?', options: ['Renovations or repairs', 'Business needs', 'Another property', 'A major expense', 'A few different goals'] },
   debt: { title: 'What would you like to simplify?', options: ['Credit cards or lines of credit', 'Loans or other monthly payments', 'Both', 'I’d like help reviewing everything'] },
+  renewalDate: {"title": "What is your renewal date?", "type": "date", "fieldLabel": "Mortgage renewal date"},
+  currentRate: {"title": "What is your current interest rate?", "type": "number", "fieldLabel": "Current annual interest rate (%)", "placeholder": "For example, 4.75"},
+  mortgageAmount: {"title": "What is your mortgage balance?", "type": "number", "fieldLabel": "Current mortgage balance (CAD)", "placeholder": "For example, 350000"},
   renewal: { title: 'When does your mortgage renew?', options: ['Within 3 months', 'In 3–6 months', 'More than 6 months away', 'I’m not sure yet'] },
   concern: { title: 'What feels like the biggest question?', options: ['How my income will be assessed', 'My credit history', 'Payments and borrowing costs', 'A previous bank decline', 'Understanding the options'] },
   timing: { title: 'When would you like to move forward?', options: ['As soon as possible', 'Within 3 months', 'In 3–6 months', 'I’m planning ahead'] }
@@ -35,7 +46,7 @@ const assessmentContent = document.querySelector('#assessment-content');
 let assessmentAnswers = {};
 let assessmentStep = 0;
 const captureEndpoint = 'https://script.google.com/macros/s/AKfycby5Za25pm9W2FDOrUOj1HFjYeRk0fIySO3BsZsPvLitkM1-DHss7r5NAxV6K_oCEwBMdw/exec';
-const captureConsent = 'I agree that Rishi Bulsara at Premiere Mortgage Centre Inc. may store my answers and contact details to respond to this mortgage inquiry. This is not a mortgage application or a subscription to marketing emails.';
+const captureConsent = "I consent to Rishi Bulsara at Premiere Mortgage Centre Inc. using the information I provide to review my mortgage inquiry and contact me by email or phone. I can withdraw my consent at any time.";
 let captureStartedAt = Date.now();
 let captureContact = {name: '', email: '', phone: '', consent: false};
 let captureRequest = null;
@@ -74,7 +85,7 @@ function renderCaptureForm() {
     if (!captureContact.name.trim()) { status.textContent = 'Please enter your name.'; return; }
     if (!captureRequest) {
       const answers = Object.fromEntries(assessmentPath().map(key => [key, assessmentAnswers[key]]));
-      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v1', consent: true, consentVersion: 'inquiry-v1',
+      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v2', consent: true, consentVersion: 'inquiry-v2',
         name: captureContact.name.trim(), email: captureContact.email.trim(), phone: captureContact.phone.trim(), answers,
         website: honey.value, startedAt: captureStartedAt};
     }
@@ -110,8 +121,9 @@ function assessmentPath() {
   const goal = assessmentAnswers.goal;
   let branch = [];
   if (goal === 'Buying a home') branch = ['purchase'];
-  if (goal === 'Renewing my mortgage') branch = ['renewal'];
+  if (goal === 'Renewing my mortgage' && assessmentAnswers.ownership === 'Yes, I own a property') branch = ['renewalDate', 'currentRate', 'mortgageAmount', 'renewal'];
   if (goal === 'Taking equity out') branch = ['equity'];
+  if (goal === 'Taking equity out' && assessmentAnswers.ownership === 'Yes, I own a property') branch = ['equityAmount', 'mortgageAmount', 'propertyValue', 'currentRate', ...branch];
   if (goal === 'Consolidating debt') branch = ['debt'];
   const a = assessmentAnswers;
   const employment = ['selfEmployed'];
@@ -146,7 +158,14 @@ function assessmentPath() {
       if (a.incomeType === 'Pension or other income') employment.push('incomeDuration', 'durationRecords');
     }
   }
-  return [...employment, 'goal', 'ownership', ...branch, 'concern', 'timing'];
+  const purchaseDetails = goal === 'Buying a home' ? ['purchaseTiming', 'purchaseValue', 'firstHome'] : [];
+  let propertyQuestions = ['ownership'];
+  if (goal === 'I’m exploring my options') {
+    propertyQuestions = ['exploreHomeOwner'];
+    if (a.exploreHomeOwner === 'Yes') propertyQuestions.push('exploreEquityUse');
+    if (a.exploreHomeOwner === 'No') propertyQuestions.push('exploreBuyingSoon');
+  }
+  return [...employment, 'goal', ...purchaseDetails, ...propertyQuestions, ...branch, 'concern', 'timing'];
 }
 function assessmentSummary() {
   const goal = assessmentAnswers.goal;
@@ -181,7 +200,7 @@ function renderAssessment() {
   const path = assessmentPath();
   assessmentContent.replaceChildren();
   const keyNow = path[assessmentStep];
-  const stage = assessmentStep === path.length ? 3 : keyNow === 'goal' ? 1 : ['ownership','purchase','equity','debt','renewal','concern','timing'].includes(keyNow) ? 2 : 0;
+  const stage = assessmentStep === path.length ? 3 : keyNow === 'goal' ? 1 : ['exploreHomeOwner','exploreEquityUse','exploreBuyingSoon','equityAmount','propertyValue','purchaseTiming','purchaseValue','firstHome','renewalDate','currentRate','mortgageAmount','ownership','purchase','equity','debt','renewal','concern','timing'].includes(keyNow) ? 2 : 0;
   const progress = document.createElement('ol'); progress.className = 'assessment-progress'; progress.setAttribute('aria-label', 'Questionnaire progress');
   ['Income', 'Your goal', 'Property', 'Review'].forEach((label, index) => {
     const item = document.createElement('li'); item.textContent = label;
@@ -226,20 +245,24 @@ function renderAssessment() {
       assessmentContent.append(help);
     }
     const options = document.createElement('div'); options.className = 'assessment-options';
-    if (question.type === 'text') {
+    if (['text', 'date', 'number'].includes(question.type)) {
       const form = document.createElement('form'); form.className = 'assessment-detail-form';
-      const label = document.createElement('label'); label.htmlFor = 'assessment-detail'; label.textContent = 'Your employment overview';
-      const input = document.createElement('textarea'); input.id = 'assessment-detail';
-      input.rows = 4; input.maxLength = 1500; input.required = true;
-      input.placeholder = 'Start date, probation end date (if known), and previous work…';
+      const label = document.createElement('label'); label.htmlFor = 'assessment-detail'; label.textContent = question.fieldLabel || 'Your employment overview';
+      const input = document.createElement(question.type === 'text' ? 'textarea' : 'input'); input.id = 'assessment-detail';
+      if (question.type === 'text') { input.rows = 4; input.maxLength = 1500; }
+      else { input.type = question.type; }
+      if (question.type === 'number') { input.min = '0'; input.step = 'any'; input.inputMode = 'decimal'; }
+      input.required = true;
+      input.placeholder = question.placeholder || (question.type === 'text' ? 'Start date, probation end date (if known), and previous work…' : '');
       input.value = assessmentAnswers[key] === 'I’m not sure' ? '' : (assessmentAnswers[key] || '');
       const next = document.createElement('button'); next.type = 'submit'; next.className = 'button'; next.textContent = 'Continue';
-      form.addEventListener('submit', event => { event.preventDefault(); if (input.value.trim()) advanceAssessment(key, input.value.trim()); });
+      form.addEventListener('submit', event => { event.preventDefault(); if (form.reportValidity() && input.value.trim()) advanceAssessment(key, question.type === 'number' ? String(input.valueAsNumber) : input.value.trim()); });
       form.append(label, input, next); options.append(form);
       const unsure = document.createElement('button'); unsure.type = 'button'; unsure.textContent = 'I’m not sure';
       unsure.addEventListener('click', () => advanceAssessment(key, 'I’m not sure')); options.append(unsure);
     } else if (question.type === 'multiple') {
       let selected = Array.isArray(assessmentAnswers[key]) ? [...assessmentAnswers[key]] : [];
+      const exclusiveOptions = question.exclusiveOptions || ['None available yet', 'I’m not sure'];
       const picker = document.createElement('details'); picker.className = 'assessment-picker';
       const trigger = document.createElement('summary'); trigger.textContent = 'Select available records';
       const chips = document.createElement('div'); chips.className = 'assessment-chips'; chips.setAttribute('aria-live','polite');
@@ -264,8 +287,8 @@ function renderAssessment() {
         const text = document.createElement('span'); text.textContent = answer;
         input.addEventListener('change', () => {
           if (!input.checked) selected = selected.filter(value => value !== answer);
-          else if (answer === 'None available yet' || answer === 'I’m not sure') selected = [answer];
-          else selected = [...selected.filter(value => value !== 'None available yet' && value !== 'I’m not sure'), answer];
+          else if (exclusiveOptions.includes(answer)) selected = [answer];
+          else selected = [...selected.filter(value => !exclusiveOptions.includes(value)), answer];
           refresh();
         });
         inputs.push(input); label.append(input, text); menu.append(label);
@@ -329,4 +352,5 @@ function openAssessment(event) {
 }
 document.querySelectorAll('.assessment-start, .button[href="#contact"], [data-interest]').forEach(button=>button.addEventListener('click',openAssessment));
 document.querySelector('.assessment-close').addEventListener('click',()=>assessmentDialog.close());
+
 
