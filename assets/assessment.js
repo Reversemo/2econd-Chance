@@ -110,7 +110,7 @@ function assessmentPath() {
   const goal = assessmentAnswers.goal;
   let branch = [];
   if (goal === 'Buying a home') branch = ['purchase'];
-  if (goal === 'Renewing my mortgage') branch = ['renewal'];
+  if (goal === 'Renewing my mortgage' && assessmentAnswers.ownership === 'Yes, I own a property') branch = ['renewal'];
   if (goal === 'Taking equity out') branch = ['equity'];
   if (goal === 'Consolidating debt') branch = ['debt'];
   const a = assessmentAnswers;
