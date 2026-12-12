@@ -22,7 +22,7 @@ const mortgageQuestions = {
   incomeDuration: {"title":"Is this income ongoing or time-limited?","options":["Ongoing","Time-limited","I’m not sure"]},
   durationRecords: {"title":"What documents confirm the amount, source and expected duration?","type":"multiple","options":["Pension or benefit statements","Award letter or payment agreement","Rental agreements and supporting records","Tax returns or Notices of Assessment","Bank statements showing deposits","None available yet","I’m not sure"]},
   exploreHomeOwner: {"title": "Do you own your own home?", "options": ["Yes", "No"]},
-  exploreEquityUse: {"title": "Would you like to refinance and use that equity for any of these goals?", "type": "multiple", "help": "Select any goals you would like to discuss.", "options": ["A down payment on my granddaughter’s condo", "In-home care", "Renovations", "An income-producing investment", "A vacation", "No, not at this time", "I’m not sure"], "exclusiveOptions": ["No, not at this time", "I’m not sure"]},
+  exploreEquityUse: {"title": "Would you like to refinance and use that equity for any of these goals?", "type": "multiple", "help": "Select any goals you would like to discuss.", "selectionPrompt": "Select your goals", "selectionNoun": "goal", "options": ["A down payment on my granddaughter’s condo", "In-home care", "Renovations", "An income-producing investment", "A vacation", "No, not at this time", "I’m not sure"], "exclusiveOptions": ["No, not at this time", "I’m not sure"]},
   exploreBuyingSoon: {"title": "Are you looking to buy a home in the near future?", "options": ["Yes", "No"]},
   goal: { title: 'What would you like a second look at?', options: ['Buying a home', 'Renewing my mortgage', 'Taking equity out', 'Consolidating debt', 'I’m exploring my options'] },
   purchaseTiming: {"title": "When are you buying?", "options": ["Within 3 months", "In 3–6 months", "In 6–12 months", "More than a year away", "I’m not sure yet"]},
@@ -170,6 +170,9 @@ function assessmentPath() {
 function assessmentSummary() {
   const goal = assessmentAnswers.goal;
   const owner = assessmentAnswers.ownership === 'Yes, I own a property';
+  if (goal === 'Renewing my mortgage' && !owner) {
+    return {title: 'Let’s review your mortgage plans.', text: 'We’ll review the answers you’ve shared and clarify the next steps for your situation.'};
+  }
   if ((goal === 'Taking equity out' || goal === 'Consolidating debt') && !owner) {
     return {title: 'Start with your property and borrowing goals.', text: 'Equity take-out requires an ownership interest and sufficient available equity. A conversation can clarify your situation and whether mortgage financing is relevant to your goal. Other borrowing or planning options may need consideration.'};
   }
@@ -264,14 +267,16 @@ function renderAssessment() {
       let selected = Array.isArray(assessmentAnswers[key]) ? [...assessmentAnswers[key]] : [];
       const exclusiveOptions = question.exclusiveOptions || ['None available yet', 'I’m not sure'];
       const picker = document.createElement('details'); picker.className = 'assessment-picker';
-      const trigger = document.createElement('summary'); trigger.textContent = 'Select available records';
+      const selectionPrompt = question.selectionPrompt || 'Select available records';
+      const selectionNoun = question.selectionNoun || 'record';
+      const trigger = document.createElement('summary'); trigger.textContent = selectionPrompt;
       const chips = document.createElement('div'); chips.className = 'assessment-chips'; chips.setAttribute('aria-live','polite');
       const menu = document.createElement('div'); menu.className = 'assessment-checklist';
       const inputs = [];
       const next = document.createElement('button'); next.type = 'button'; next.className = 'button assessment-continue'; next.textContent = 'Continue';
       const refresh = () => {
         inputs.forEach(input => { input.checked = selected.includes(input.value); });
-        trigger.textContent = selected.length ? selected.length + (selected.length === 1 ? ' record selected' : ' records selected') : 'Select available records';
+        trigger.textContent = selected.length ? selected.length + ' ' + selectionNoun + (selected.length === 1 ? ' selected' : 's selected') : selectionPrompt;
         chips.replaceChildren();
         selected.forEach(answer => {
           const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'assessment-chip'; chip.textContent = answer + ' ×';
