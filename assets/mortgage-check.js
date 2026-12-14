@@ -34,9 +34,8 @@
       title='Payout penalty you entered';amount=data.quotedPenalty;
       text='We’ll verify your lender’s quote and its validity date before comparing the full cost of switching.';
     } else if (data.rateType==='Fixed') {
-      title='Fixed penalty needs lender review';text='Your fixed penalty is usually the greater of three months’ interest and the lender’s interest rate differential (IRD).';
-      if (result.threeMonthInterest!==null) text+=' Three months’ interest is '+currency.format(result.threeMonthInterest)+' as a reference only. Your actual fixed penalty could be much higher.';
-      text+=' We’ll check the lender’s calculation before confirming a saving.';
+      title='Fixed penalty estimate';text='Your lender’s fixed-rate interest rate differential (IRD) calculation still needs to be confirmed.';
+      if (result.threeMonthInterest!==null) text='For estimation purposes, three months’ interest of '+currency.format(result.threeMonthInterest)+' has been used as the penalty. '+text+' The actual penalty may be higher.';
     } else if (data.rateType==='Variable' && result.indicativePenalty!==null) {
       title='Estimated variable penalty';amount=result.indicativePenalty;text='Based on three months’ interest using your balance and rate. We still need to confirm your contract, payout amount and other switching costs.';
     } else if (data.rateType==='Open') {
