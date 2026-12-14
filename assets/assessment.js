@@ -1,5 +1,7 @@
 // The question text, options and branching rules can be edited here.
 const mortgageQuestions = {
+  debtTotal: {title: 'How much debt do you have (all loans including credit cards)?', type: 'number', fieldLabel: 'Total debt (CAD)', help: 'Enter an approximate amount or choose “I’m not sure”.', placeholder: 'For example, 50000'},
+  debtMonthlyPayment: {title: 'What is your total monthly payment for all debt (approximately)?', type: 'number', fieldLabel: 'Total monthly debt payments (CAD)', help: 'Enter an approximate amount or choose “I’m not sure”.', placeholder: 'For example, 1500'},
   selfEmployed: {"title":"Do you own a business or work for yourself?","options":["Yes","No"]},
   taxReflects: {"title":"Do your tax returns reflect what your business currently earns?","options":["Yes","No or unsure"]},
   consistentIncome: {"title":"Has that income been reasonably consistent?","options":["Yes","No"]},
@@ -85,7 +87,7 @@ function renderCaptureForm() {
     if (!captureContact.name.trim()) { status.textContent = 'Please enter your name.'; return; }
     if (!captureRequest) {
       const answers = Object.fromEntries(assessmentPath().map(key => [key, assessmentAnswers[key]]));
-      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v3', consent: true, consentVersion: 'inquiry-v2',
+      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v4', consent: true, consentVersion: 'inquiry-v2',
         name: captureContact.name.trim(), email: captureContact.email.trim(), phone: captureContact.phone.trim(), answers,
         website: honey.value, startedAt: captureStartedAt};
     }
@@ -169,6 +171,7 @@ function goalFirstPath(a) {
     if (a.exploreHomeOwner === 'Yes') opening.push('exploreEquityUse');
     if (a.exploreHomeOwner === 'No') opening.push('exploreBuyingSoon');
   } else if (a.goal === 'Consolidating debt') {
+    opening.push('debtTotal', 'debtMonthlyPayment');
     remaining = ['ownership', 'debt'];
   }
   return [...opening, ...incomeQuestionPath(a), ...remaining, 'concern', 'timing'];
@@ -378,6 +381,7 @@ function openAssessment(event) {
 }
 document.querySelectorAll('.assessment-start, .button[href="#contact"], [data-interest]').forEach(button=>button.addEventListener('click',openAssessment));
 document.querySelector('.assessment-close').addEventListener('click',()=>assessmentDialog.close());
+
 
 
 
