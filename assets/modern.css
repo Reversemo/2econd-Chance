@@ -1,0 +1,400 @@
+/* 2econd Chance — white canvas, emerald framing, generous editorial layouts. */
+:root{
+  --green:#044e3a;
+  --teal:#044e3a;
+  --dark:#044e3a;
+  --light:#f5f8f6;
+  --ink:#14251e;
+  --muted:#617269;
+  --line:#e0e7e2;
+  --border:#e0e7e2;
+}
+html{scroll-padding-top:160px;scroll-behavior:auto}
+body{background:#fff;color:var(--ink);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:#cfe8dc;color:#044e3a}
+img{display:block;max-width:100%}
+.wrap{width:min(1280px,calc(100% - 88px));margin-inline:auto}
+.section{padding-block:112px}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(38px,4.3vw,60px);line-height:1.06;letter-spacing:-.055em;font-weight:500;margin:0 0 26px}
+h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;font-weight:600}
+p{margin:0 0 18px}
+.eyebrow{color:var(--green);font-size:14px!important;font-weight:650;line-height:1.5;letter-spacing:.12em;margin:0 0 22px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:14px 25px;border:1px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font-size:14px;font-weight:650;line-height:1.4;transition:background .2s,box-shadow .2s,transform .2s}
+.button:hover{background:#063e30;border-color:#063e30;box-shadow:0 6px 20px #044e3a1a;transform:translateY(-2px)}
+.button-white{background:#fff;color:var(--green);border-color:#fff}
+.button-white:hover{background:#ecf5ef;color:var(--green);border-color:#ecf5ef}
+.text-link{display:inline-block;background:none;border:0;border-bottom:1px solid #a1b7aa;color:var(--green);padding:4px 0;font-size:15px;font-weight:600;line-height:1.5}
+.text-link:hover{border-color:var(--green)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3b9676;outline-offset:4px}
+.skip{background:var(--green);color:#fff;border-radius:8px}
+/* Compact header: a useful navigation row and visible licensing. */
+.masthead{position:sticky;top:0;z-index:30;background:var(--green);color:#fff;backdrop-filter:none;border-bottom:0}
+.masthead .nav-row{position:relative;display:flex;align-items:center;gap:32px;height:78px}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff;font-weight:600;line-height:1.1;white-space:nowrap}
+.brand-wordmark{font-size:26px;letter-spacing:-.045em}
+.logo{display:block;position:relative;flex:none;width:52px;height:52px;margin:0;overflow:visible;clip-path:none;transform:none;mix-blend-mode:normal}
+.logo-symbol{display:block;position:relative;width:52px;height:52px;overflow:hidden}
+.logo .logo-symbol img{position:absolute;width:108.34px;height:108.34px;max-width:none;left:-30.88px;top:-26px;filter:url(#logo-white);mix-blend-mode:normal}
+.logo-wordmark{display:none}
+.masthead .nav-row nav{position:static;display:flex;align-items:center;gap:28px;margin-left:auto;background:transparent;padding:0;border:0;color:#fff;font-size:14px}
+.masthead .nav-row nav a{padding:9px 0;border:0;box-shadow:0 1px transparent}
+.masthead .nav-row nav a:hover{box-shadow:0 1px #fff}
+.masthead .nav-cta{display:inline-flex;min-height:46px;padding:12px 21px;font-size:14px;white-space:nowrap}
+.masthead .menu-toggle{display:none}
+.masthead .menu-toggle span{font-size:14px}
+.header-disclosures{display:grid;grid-template-columns:1fr 1fr auto;gap:24px;align-items:center;border-top:1px solid #ffffff24;padding-block:10px 12px}
+.header-disclosures p{margin:0;font-size:12px;line-height:1.45;color:#fffffff0}
+.header-disclosures p>strong,.header-disclosures p>span{display:block}
+.header-disclosures strong{font-weight:550;font-size:13px}
+.header-disclosures .header-message{font-size:13px;line-height:1.45;text-align:right}
+.header-message strong{font-size:14px}
+.masthead :focus-visible,footer :focus-visible{outline-color:#fff}
+/* The hero is a photograph, a clear statement and one practical starting point. */
+.site-hero{width:min(1600px,calc(100% - 40px));margin:20px auto 0}
+.hero-scene{position:relative;display:grid;place-items:center;isolation:isolate;min-height:596px;overflow:hidden;border-radius:30px;background:#183b2c;color:#fff}
+.hero-photo,.hero-photo img{position:absolute;inset:0;width:100%;height:100%}
+.hero-photo{z-index:-2}
+.hero-photo img{object-fit:cover;object-position:center 57%}
+.hero-scene::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#001c1470 0%,#002c2387 52%,#001e1a9e 100%)}
+.hero-copy{padding:74px 30px 108px;max-width:1120px;text-align:center}
+.hero-copy h1{margin:0 auto 25px;max-width:1070px;color:#fff;font-size:clamp(52px,6.25vw,92px);font-weight:500;letter-spacing:-.065em;line-height:1.04}
+.hero-copy p{margin:0 auto 29px;color:#fff;font-size:20px;line-height:1.55}
+.hero-cta{min-height:55px;padding-inline:28px}
+.goal-dock{position:relative;z-index:2;width:min(1220px,calc(100% - 72px));margin:-52px auto 0;display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 55px #12372912}
+.dock-heading h2{margin:0 0 6px;font-size:21px;line-height:1.2;letter-spacing:-.025em}
+.dock-heading p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.mortgage-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mortgage-choices button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:11px;min-height:92px;padding:14px;border:1px solid transparent;border-radius:14px;background:#f4f7f5;color:var(--ink);text-align:left;font-size:13px;line-height:1.3;font-weight:550;transition:background .2s,border-color .2s,color .2s}
+.goal-icon{display:block;width:25px;height:25px;color:var(--green)}
+.goal-icon svg{display:block;width:100%;height:100%}
+.mortgage-choices button:hover{background:#e9f2ec;border-color:#ccddd2}
+.mortgage-choices button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.mortgage-choices button[aria-pressed=true] .goal-icon{color:#fff}
+.goal-dock>.button{padding-inline:21px;white-space:nowrap}
+/* Opening copy and the requested video location. */
+.fresh-intro{display:grid;grid-template-columns:1.15fr 1fr;gap:110px;align-items:center;padding-block:82px 54px}
+.fresh-intro p{margin:0;color:var(--ink);font-size:26px;line-height:1.48;letter-spacing:-.025em}
+.fresh-intro p:last-child{color:var(--muted);font-size:19px;line-height:1.65;letter-spacing:0}
+.intro-video{margin:0 auto;padding-bottom:64px;scroll-margin-top:24px}
+.intro-video-player{width:min(100%,1040px);aspect-ratio:16/9;margin-inline:auto;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:#071a15;box-shadow:0 12px 40px #044e3a0c}
+.intro-video-player iframe{display:block;width:100%;height:100%;border:0}
+.intro-video figcaption{margin-top:17px;text-align:center;color:var(--green);font-size:14px;line-height:1.6}
+.intro-video figcaption a{text-decoration:underline;text-underline-offset:4px}
+.audience-strip{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
+.audience-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:25px;font-size:14px;line-height:1.5}
+.audience-strip .wrap>span{max-width:220px;color:var(--muted)}
+.audience-strip p{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:15px}
+.audience-strip b{padding:0;font-weight:400;color:#b2c0b8}
+/* Editorial photography instead of a wall of small panels. */
+.section-top{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:110px;margin-bottom:48px}
+.section-top h2{margin-bottom:0}
+.section-top>p{max-width:410px;margin:0 0 4px;color:var(--muted);font-size:17px;line-height:1.7}
+.trade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trade-card{display:block;border:0;border-radius:0;background:#fff;overflow:visible;box-shadow:none}
+.trade-card .photo{border-radius:22px;aspect-ratio:1.16;transition:filter .25s}
+.trade-card>div:last-child{padding:27px 3px 0}
+.trade-card h3{font-size:24px;max-width:350px;min-height:2.5em;margin-bottom:14px}
+.trade-card p{font-size:16px;line-height:1.7;color:var(--muted);max-width:none;margin:0}
+.inclusive{display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;gap:32px;margin-top:44px;padding:25px 0 0;border-top:1px solid var(--line);font-size:15px}
+.inclusive p{margin:0}
+.inclusive p:nth-child(2){color:var(--muted)}
+/* Mortgage goals: a calm introduction alongside generous, useful rows. */
+.service-section{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
+.service-layout{display:grid;grid-template-columns:.9fr 1.15fr;gap:110px;align-items:start}
+.services-heading{position:sticky;top:174px}
+.services-heading>p:last-child{max-width:380px;color:var(--muted);font-size:17px;line-height:1.7}
+.service-grid{display:block}
+.service-grid article{display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:31px 0}
+.service-grid article:first-child{padding-top:0;border-top:0}
+.service-grid article:last-child{padding-bottom:0}
+.service-icon{display:grid;place-items:center;float:none;width:52px;height:52px;background:#f0f6f2;color:var(--green);border-radius:16px;margin:0}
+.service-icon svg{width:25px;height:25px}
+.service-grid h3{margin:0 0 12px;font-size:26px}
+.service-grid p{max-width:470px;margin:0 0 16px;color:var(--muted);font-size:16px;line-height:1.65}
+/* A human conversation and a four-stage process. */
+.approach{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.approach-visual{position:sticky;top:174px;padding:0}
+.approach-visual .photo{aspect-ratio:.93;border-radius:30px}
+.image-note{margin:19px 0 0;padding:0;color:var(--muted);border:0;font-size:15px}
+.section-intro{font-size:18px;line-height:1.65;color:var(--muted)}
+.step{display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px;padding:25px 0;border-top:1px solid var(--line)}
+.step-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #dae6de;color:var(--green);background:#fff}
+.step-mark svg{width:21px;height:21px}
+.step h3{margin:0 0 9px;font-size:20px;line-height:1.3}
+.step p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
+/* The straight-answer commitment is given room to stand on its own. */
+.commitment{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
+.commitment h2{max-width:1110px;color:var(--green);font-size:clamp(38px,4.8vw,68px);font-weight:500;letter-spacing:-.055em;line-height:1.09}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:55px}
+.values>div{border-top:1px solid #b8d0c2;padding-top:24px}
+.values h3{font-size:20px;margin:0 0 10px}
+.values p{font-size:16px;line-height:1.65;color:var(--muted);margin:0}
+/* Reading, with one featured guide and three concise entry points. */
+.guide-grid{display:grid;grid-template-columns:1.04fr 1fr;gap:76px}
+.featured-guide{padding:0}
+.featured-guide .photo{width:100%;max-width:none;aspect-ratio:1.48;border-radius:24px;margin-bottom:28px}
+.featured-guide h3{max-width:460px;font-size:32px;line-height:1.15;letter-spacing:-.04em;margin-bottom:15px}
+.featured-guide .eyebrow{margin-bottom:14px}
+.featured-guide p:not(.eyebrow){max-width:470px;font-size:16px;color:var(--muted)}
+.guide-list article{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:28px 0;margin:0}
+.guide-list article:first-child{padding-top:0;border-top:0}
+.guide-list article:last-child{padding-bottom:0}
+.guide-list .eyebrow{margin:0 0 11px;font-size:13px!important}
+.guide-list h3{max-width:430px;font-size:26px;line-height:1.2;margin-bottom:12px}
+.guide-list p:not(.eyebrow){font-size:16px;color:var(--muted);margin-bottom:15px}
+/* Accessible native accordions. */
+.faq-section{background:#fff;color:var(--ink);border-block:1px solid var(--line)}
+.faq-layout{display:grid;grid-template-columns:.8fr 1.35fr;gap:110px}
+.faq-layout>div:first-child>p:last-child{max-width:290px;color:var(--muted);font-size:17px;line-height:1.6}
+.faq-items details{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:0;background:#fff;color:var(--ink)}
+.faq-items details:first-child{border-top:1px solid var(--line)}
+.faq-items summary{padding:26px 45px 26px 0;font-size:18px;font-weight:500;line-height:1.4}
+.faq-items summary::after{display:grid;place-items:center;right:0;top:23px;width:28px;height:28px;border-radius:50%;background:#f0f5f2;color:var(--green);font-size:22px;font-weight:400;line-height:1}
+.faq-items p{padding:0 34px 23px 0;margin:0;font-size:16px;color:var(--muted);line-height:1.7}
+/* White contact section with generous, straightforward form controls. */
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:100px;width:min(1280px,calc(100% - 88px));margin-inline:auto;padding:112px 0;background:#fff;color:var(--ink);--border:var(--line)}
+#contact h2{font-size:clamp(42px,4.6vw,66px);line-height:1.06;max-width:570px}
+#contact .section-intro{max-width:440px;font-size:18px}
+#contact .email-link{font-size:20px;color:var(--green);border-bottom:1px solid #b4c9bd;margin:10px 0 34px;padding-bottom:5px}
+.credentials{border-top:1px solid var(--line);padding-top:25px}
+.credentials h3{font-size:17px;margin-bottom:10px}
+.credentials p{color:var(--muted);font-size:14px;margin:4px 0;line-height:1.5}
+.credentials p:last-child{display:none}
+#contact #inquiry-form{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 12px 55px #143f2410}
+#inquiry-form h3{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin-bottom:16px}
+#inquiry-form .form-note{color:var(--muted);font-size:14px;line-height:1.6;margin:12px 0 22px}
+#inquiry-form label{display:block;font-size:14px;font-weight:550;margin:17px 0 9px}
+#contact #inquiry-form input,#contact #inquiry-form select{min-height:54px;border:1px solid #e1e8e3;border-radius:12px;background:#f7f9f7;padding:13px 15px;color:var(--ink);font-size:16px;line-height:1.5}
+#inquiry-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23044e3a' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 15px center!important;padding-right:45px!important}
+#inquiry-form .field-row{gap:16px}
+#inquiry-form .button{margin-top:26px;width:100%;min-height:55px}
+#inquiry-form #form-status{font-size:14px}
+#contact :focus-visible{outline-color:#3b9676}
+/* Matching emerald footer and readable disclosures. */
+footer{background:var(--green);color:#fff}
+footer .footer-top{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start;padding-block:62px 54px}
+.footer-profile .brand{gap:16px}
+.footer-profile .brand-wordmark{font-size:32px}
+.footer-profile .logo,.footer-profile .logo-symbol{width:64px;height:64px}
+.footer-profile .logo .logo-symbol img{width:133.34px;height:133.34px;left:-38px;top:-32px}
+.footer-credentials{display:grid;grid-template-columns:1fr;gap:15px;margin-top:23px}
+.footer-credentials p{margin:0;font-size:13px;line-height:1.6;color:#ffffffe0}
+.footer-credentials strong{color:#fff;font-size:14px;font-weight:600}
+footer .brand-message{margin:0 0 28px;color:#fff;font-size:clamp(28px,3vw,43px);font-weight:500;line-height:1.16;letter-spacing:-.045em}
+.footer-invitation{justify-self:end}
+footer .footer-bottom{display:flex;justify-content:space-between;gap:60px;border-top:1px solid #ffffff30;padding-block:25px;font-size:12px;line-height:1.6;color:#ffffffc9}
+footer .footer-bottom p{margin:0;color:inherit}
+footer .footer-bottom p:first-child{max-width:730px}
+/* Dialog content and data handling stay in the existing scripts. */
+#guide-dialog{background:#fff;color:var(--ink);border:0;border-radius:24px;padding:36px;width:min(740px,calc(100% - 32px))}
+#guide-dialog .eyebrow{font-size:13px!important}
+#guide-dialog h2{font-size:36px}
+#guide-dialog p,#guide-dialog li{font-size:16px;color:var(--muted)}
+#guide-dialog h3{color:var(--ink);font-size:22px}
+#guide-dialog .dialog-close{color:var(--green);border-color:#9bb4a7;font-size:14px;min-height:40px}
+#assessment-dialog{border-radius:26px;box-shadow:0 25px 100px #002f2440}
+#assessment-dialog .assessment-masthead{padding:19px 28px;background:var(--green)}
+#assessment-dialog .assessment-masthead .brand{color:#fff;font-size:22px;gap:13px}
+#assessment-dialog .assessment-masthead .logo,#assessment-dialog .assessment-masthead .logo-symbol{width:48px;height:48px}
+#assessment-dialog .assessment-masthead .logo .logo-symbol img{width:100px;height:100px;left:-28.5px;top:-24px}
+#assessment-dialog .assessment-close{font-size:14px;min-height:44px}
+#assessment-dialog #assessment-title{font-weight:500;letter-spacing:-.04em}
+#assessment-dialog input,#assessment-dialog select,#assessment-dialog textarea{border-radius:12px}
+#assessment-dialog .assessment-continue{border-radius:999px;background:var(--green)}
+#assessment-dialog .assessment-choice-grid button{border-radius:14px}
+/* Responsive compositions, not a shrunken desktop page. */
+@media(min-width:1700px){.hero-scene{min-height:680px}.hero-copy{padding-block:100px 130px}}
+@media(max-width:1150px){
+ .wrap{width:calc(100% - 56px)}
+ .masthead .nav-row{gap:22px}
+ .masthead .nav-row nav{gap:20px}
+ .brand-wordmark{font-size:24px}
+ .goal-dock{grid-template-columns:130px minmax(0,1fr);width:calc(100% - 56px);gap:18px}
+ .goal-dock>.button{grid-column:2;justify-self:end;min-height:46px}
+ .dock-heading{grid-row:1 / span 2}
+ .hero-copy h1{font-size:clamp(58px,6.4vw,78px)}
+ .fresh-intro,.section-top{gap:60px}
+ .service-layout,.approach,.faq-layout,#contact{gap:60px}
+ .trade-grid{gap:22px}
+ .trade-card h3{font-size:22px}
+ .guide-grid{gap:50px}
+ #contact{width:calc(100% - 56px)}
+}
+@media(max-width:1000px){
+ .masthead .nav-row{height:76px}
+ .masthead .nav-row nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;padding:20px;flex-direction:column;align-items:stretch;gap:5px;border:1px solid #ffffff35;border-radius:0 0 18px 18px;background:var(--green);font-size:16px;z-index:40}
+ .masthead .nav-row nav.open{display:flex}
+ .masthead .nav-cta{margin-left:auto}
+ .masthead .menu-toggle{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-width:48px;min-height:46px;padding:10px 12px;border:1px solid #ffffff50;border-radius:999px;background:transparent;color:#fff;font-size:14px}
+ .menu-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+ .header-disclosures{gap:20px}
+ .header-disclosures .header-message{font-size:12px}
+ .header-message strong{font-size:13px}
+ .hero-scene{min-height:575px}
+ .hero-copy h1{font-size:66px}
+ .hero-copy{padding:70px 26px 110px}
+ .service-layout{grid-template-columns:.9fr 1.2fr}
+ .trade-card p{font-size:15px}
+ .trade-card h3{font-size:20px}
+ .inclusive{grid-template-columns:1fr 1fr}
+ .inclusive a{grid-column:1 / -1;justify-self:start}
+ .guide-grid{gap:40px}
+}
+@media(max-width:800px){
+ html{scroll-padding-top:24px}
+ .wrap{width:calc(100% - 40px)}
+ .section{padding-block:74px}
+ .masthead{position:relative}
+ .header-disclosures{grid-template-columns:1fr 1fr;padding-block:11px 15px;gap:8px 20px}
+ .header-disclosures .header-message{grid-column:1 / -1;text-align:left;font-size:13px}
+ .header-message br{display:none}
+ .header-message strong{display:inline!important;font-size:13px;margin-left:4px}
+ .hero-scene{min-height:545px;border-radius:24px}
+ .hero-copy h1{font-size:clamp(42px,7vw,59px)}
+ .hero-copy p{font-size:18px}
+ .site-hero{width:calc(100% - 24px);margin-top:12px}
+ .goal-dock{grid-template-columns:1fr;gap:20px;width:calc(100% - 36px);padding:23px;margin-top:-40px;border-radius:22px}
+ .dock-heading{grid-row:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+ .dock-heading h2{font-size:22px;margin:0}
+ .dock-heading p{font-size:14px}
+ .goal-dock>.button{grid-column:auto;justify-self:stretch;min-height:52px}
+ .mortgage-choices button{font-size:14px;min-height:90px}
+ .fresh-intro{grid-template-columns:1fr;gap:21px;padding-block:58px 40px}
+ .fresh-intro p{font-size:25px}
+ .fresh-intro p:last-child{font-size:18px}
+ .intro-video{padding-bottom:45px}
+ .audience-strip .wrap{display:block;font-size:14px}
+ .audience-strip .wrap>span{display:block;max-width:none;margin-bottom:12px}
+ .audience-strip p{gap:8px 12px}
+ .section-top{grid-template-columns:1fr;gap:25px;margin-bottom:37px}
+ .section-top>p{max-width:560px;font-size:17px}
+ h2{font-size:clamp(36px,6.3vw,49px)}
+ .trade-grid{grid-template-columns:1fr;gap:34px}
+ .trade-card{display:grid;grid-template-columns:220px 1fr;gap:25px;align-items:center}
+ .trade-card .photo{aspect-ratio:1;border-radius:20px}
+ .trade-card>div:last-child{padding:0}
+ .trade-card h3{min-height:0;font-size:24px;margin-bottom:12px}
+ .trade-card p{font-size:16px}
+ .inclusive{margin-top:35px;padding-top:25px;gap:14px}
+ .service-layout,.approach,.faq-layout,#contact{grid-template-columns:1fr;gap:36px}
+ .services-heading,.approach-visual{position:static}
+ .services-heading>p:last-child{max-width:560px}
+ .service-grid h3{font-size:25px}
+ .approach-visual .photo{aspect-ratio:1.3;border-radius:25px;max-width:none}
+ .approach{gap:39px}
+ .values{gap:25px;margin-top:37px}
+ .values h3{font-size:19px}
+ .values p{font-size:15px}
+ .commitment h2{font-size:44px}
+ .guide-grid{grid-template-columns:1fr;gap:36px}
+ .featured-guide .photo{aspect-ratio:1.6;max-width:none}
+ .featured-guide h3{font-size:30px;max-width:540px}
+ .guide-list article:first-child{border-top:1px solid var(--line);padding-top:28px}
+ .faq-layout>div:first-child>p:last-child{max-width:540px}
+ #contact{width:calc(100% - 40px);padding:74px 0;margin-inline:auto}
+ #contact h2{font-size:50px;max-width:540px}
+ #contact #inquiry-form{padding:28px;border-radius:24px}
+ footer .footer-top{grid-template-columns:1fr 1fr;gap:40px;padding-block:45px}
+ footer .brand-message{font-size:30px}
+ footer .footer-bottom{display:block;font-size:12px;padding-block:24px}
+ footer .footer-bottom p:last-child{margin-top:13px}
+ .footer-profile .brand-wordmark{font-size:25px}
+ .footer-profile .logo,.footer-profile .logo-symbol{width:52px;height:52px}
+ .footer-profile .logo .logo-symbol img{width:108.34px;height:108.34px;left:-30.88px;top:-26px}
+}
+@media(max-width:600px){
+ .masthead .nav-row{height:75px;gap:10px}
+ .masthead .brand{gap:9px}
+ .brand-wordmark{font-size:24px}
+ .masthead .nav-cta{display:none}
+ .masthead .menu-toggle{margin-left:auto;min-width:46px;min-height:44px}
+ .header-disclosures{grid-template-columns:1fr;gap:7px}
+ .header-disclosures p{font-size:12px}
+ .header-disclosures p>strong,.header-disclosures p>span{display:inline}
+ .header-disclosures p>strong{font-size:12px;margin-right:7px}
+ .header-disclosures .header-message{margin-top:3px;font-size:12px}
+ .header-message strong{font-size:12px}
+ .hero-copy{padding:57px 20px 89px}
+ .hero-copy h1{font-size:clamp(40px,9.9vw,55px);line-height:1.07;letter-spacing:-.055em}
+ .hero-copy h1 br{display:none}
+ .hero-copy p{font-size:17px;line-height:1.65;max-width:310px;margin-bottom:25px}
+ .hero-scene{min-height:504px}
+ .hero-photo img{object-position:58% center}
+ .hero-cta{min-height:52px;font-size:13px;padding-inline:22px}
+ .goal-dock{width:calc(100% - 26px);padding:20px;gap:19px}
+ .dock-heading{display:block}
+ .dock-heading h2{font-size:23px;margin-bottom:5px}
+ .mortgage-choices{grid-template-columns:1fr 1fr;gap:9px}
+ .mortgage-choices button{flex-direction:row;align-items:center;justify-content:flex-start;gap:11px;min-height:77px;font-size:13px;padding:13px 11px}
+ .goal-icon{flex:none;width:23px;height:23px}
+ .fresh-intro{padding-top:47px;gap:21px}
+ .fresh-intro p{font-size:23px}
+ .intro-video-player{width:min(100%,360px);aspect-ratio:9/16;border-radius:22px}
+ .intro-video figcaption{font-size:14px}
+ .audience-strip .wrap{padding-block:24px}
+ .audience-strip p{display:block;line-height:1.9}
+ .audience-strip b{padding-inline:6px}
+ .section{padding-block:65px}
+ .eyebrow{font-size:12px!important;letter-spacing:.11em;margin-bottom:20px}
+ h2{font-size:39px;line-height:1.08}
+ .trade-grid{gap:39px}
+ .trade-card{display:block}
+ .trade-card .photo{aspect-ratio:1.18;border-radius:21px}
+ .trade-card>div:last-child{padding-top:23px}
+ .trade-card h3{font-size:25px;max-width:350px}
+ .trade-card p{font-size:16px}
+ .inclusive{grid-template-columns:1fr;gap:13px}
+ .inclusive p:first-child{font-size:16px}
+ .inclusive a{grid-column:auto}
+ .service-layout{gap:33px}
+ .service-grid article{grid-template-columns:45px minmax(0,1fr);gap:17px;padding-block:28px}
+ .service-icon{width:45px;height:45px;border-radius:14px}
+ .service-icon svg{width:23px;height:23px}
+ .service-grid h3{font-size:23px}
+ .service-grid p{font-size:16px}
+ .approach-visual .photo{aspect-ratio:1.04}
+ .step{grid-template-columns:36px minmax(0,1fr);gap:14px;padding-block:23px}
+ .step-mark{width:36px;height:36px}
+ .step-mark svg{width:19px;height:19px}
+ .step h3{font-size:20px}
+ .step p{font-size:16px}
+ .commitment h2{font-size:36px;line-height:1.14}
+ .commitment h2 br{display:none}
+ .values{grid-template-columns:1fr;gap:24px;margin-top:33px}
+ .values>div{padding-top:20px}
+ .values h3{font-size:21px}
+ .values p{font-size:16px}
+ .featured-guide .photo{aspect-ratio:1.2}
+ .featured-guide h3{font-size:28px}
+ .guide-list h3{font-size:25px}
+ .faq-layout{gap:25px}
+ .faq-items summary{padding-block:24px;font-size:17px}
+ .faq-items summary::after{top:22px}
+ .faq-items p{padding-right:12px}
+ #contact{padding-block:65px}
+ #contact h2{font-size:43px}
+ #contact .email-link{font-size:19px}
+ #contact #inquiry-form{padding:23px;border-radius:22px}
+ #inquiry-form h3{font-size:26px}
+ #inquiry-form .field-row{grid-template-columns:1fr;gap:0}
+ footer .footer-top{grid-template-columns:1fr;gap:35px;padding-block:43px}
+ .footer-invitation{justify-self:start}
+ footer .brand-message{font-size:34px;margin-bottom:24px}
+ .footer-credentials{margin-top:23px}
+ #assessment-dialog .assessment-masthead{padding:16px 20px}
+ #assessment-dialog .assessment-masthead .brand{font-size:20px}
+ #assessment-dialog .assessment-masthead .logo,#assessment-dialog .assessment-masthead .logo-symbol{width:40px;height:40px}
+ #assessment-dialog .assessment-masthead .logo .logo-symbol img{width:83.34px;height:83.34px;left:-23.75px;top:-20px}
+ #guide-dialog{padding:27px}
+ #guide-dialog h2{font-size:31px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media(max-width:380px){
+ .masthead .menu-toggle span{display:none}
+ .masthead .brand-wordmark{font-size:22px}
+ .mortgage-choices button{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:96px;font-size:12px}
+}
