@@ -273,7 +273,6 @@
           <p class="mc-help">If you have a current payout quote, enter the penalty and other payout fees separately. Otherwise, leave these fields blank for our review.</p>
           <label for="mc-quote">Lender’s quoted payout penalty <span>(CAD)</span></label><input id="mc-quote" name="quotedPenalty" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="If you already have a quote">
           <label for="mc-payout-fees">Other quoted payout fees <span>(CAD)</span></label><input id="mc-payout-fees" name="quotedPayoutFees" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="If shown in your lender’s quote"><p class="mc-help">Include discharge or administration fees. Enter the prepayment penalty above, and leave out your mortgage balance and accrued interest.</p>
-          <label for="mc-quote-date">Payout quote date <span>(optional)</span></label><input id="mc-quote-date" name="quoteDate" type="date">
         </div></details>
         <button class="button mc-next" type="button">Continue</button>
       </fieldset>
@@ -296,7 +295,7 @@
 
 <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close" aria-label="Close guide">Close ×</button><p class="eyebrow">2ECOND CHANCE GUIDES</p><h2 id="guide-title"></h2><div id="guide-body"></div><a class="button" href="#contact" id="guide-contact">Talk about your options</a></dialog>
 <dialog id="assessment-dialog" aria-labelledby="assessment-title"><div class="assessment-masthead"><span class="brand"><span class="logo" aria-hidden="true"><span class="logo-symbol"><img src="assets/brand-logo.webp" alt=""></span><span class="logo-wordmark">2econd Chance</span></span><span>2econd Chance</span></span><button class="assessment-close dialog-close" aria-label="Close questionnaire">Close ×</button></div><div id="assessment-content"></div></dialog>
-<script src="assets/mortgage-math.js?v=1" defer></script><script src="assets/mortgage-check.js?v=3" defer></script>
+<script src="assets/mortgage-math.js?v=1" defer></script><script src="assets/mortgage-check.js?v=4" defer></script>
 <script src="assets/assessment.js?v=10" defer></script><script src="assets/site.js?v=3" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
