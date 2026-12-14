@@ -23,7 +23,7 @@
   };
   function readDetails() {
     // Preserve the nullable fields expected by the existing capture service.
-    const data = {lender:form.elements.lender.value.trim(),rateType:form.elements.rateType.value,renewalMonth:form.elements.renewalMonth.value,quoteDate:form.elements.quoteDate.value,originalPostedRate:null,originalDiscount:null,comparisonRate:null};
+    const data = {lender:form.elements.lender.value.trim(),rateType:form.elements.rateType.value,renewalMonth:form.elements.renewalMonth.value,quoteDate:'',originalPostedRate:null,originalDiscount:null,comparisonRate:null};
     numbers.forEach(key => {const value=form.elements[key].value; data[key]=value===''?null:Number(value);});
     return data;
   }
