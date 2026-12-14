@@ -402,3 +402,6 @@ footer .footer-bottom p:first-child{max-width:730px}
  .masthead .brand-wordmark{font-size:22px}
  .mortgage-choices button{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:96px;font-size:12px}
 }
+
+/* Keep the approved approval disclaimer readable below the hero action. */
+.hero-copy .hero-disclaimer{max-width:640px;margin:16px auto 0;color:#fff;font-size:14px;line-height:1.5}
