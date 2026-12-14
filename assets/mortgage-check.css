@@ -1,0 +1,63 @@
+/* Mortgage Check: a small, independent addition to the existing site. */
+.mc-banner{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:56px;align-items:center;margin-top:64px;padding:44px 48px;background:#f3f8f5;border:1px solid #dce9e0;border-radius:26px}
+.mc-banner .eyebrow{margin-bottom:14px}
+.mc-banner h2{font-size:clamp(32px,3.4vw,48px);margin:0;max-width:760px;letter-spacing:-.045em;line-height:1.12}
+.mc-banner-action p{margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.6}
+.mc-banner-action .button{min-width:200px}
+.mc-side{position:fixed;right:20px;bottom:24px;z-index:35;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;background:var(--green);border:1px solid #fff;color:#fff;box-shadow:0 6px 30px #052b332b;font-size:14px;font-weight:600;text-decoration:none}
+.mc-side svg{width:22px;height:22px;flex:none}
+.mc-side:hover{background:#063e30;box-shadow:0 8px 32px #052b3340}
+#mortgage-check-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;border-radius:26px 0 0 26px;background:#fff;color:var(--ink);box-shadow:-12px 0 80px #052c2526;overflow:hidden}
+#mortgage-check-dialog[open]{display:flex;flex-direction:column}
+#mortgage-check-dialog::backdrop{background:#05261d87;backdrop-filter:blur(3px)}
+body.mc-open{overflow:hidden}
+.mc-masthead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 30px;border-bottom:1px solid var(--line);background:var(--green);color:#fff;flex:none}
+.mc-masthead>span{font-size:19px;font-weight:600;letter-spacing:-.025em}
+.mc-close{background:transparent;border:1px solid #ffffff65;color:#fff;border-radius:999px;padding:8px 13px;min-height:42px;font-size:14px}
+.mc-scroll{overflow-y:auto;overscroll-behavior:contain;padding:32px 34px 38px;flex:1}
+.mc-scroll>.eyebrow{margin-bottom:13px;font-size:13px!important}
+#mortgage-check-dialog h2{font-size:42px;line-height:1.08;margin:0 0 18px;letter-spacing:-.045em}
+.mc-intro{font-size:16px;color:var(--muted);line-height:1.6;margin-bottom:24px}
+.mc-progress{display:flex;gap:20px;list-style:none;padding:0;margin:0 0 24px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line)}
+.mc-progress li{padding:0 0 12px;flex:1;border-bottom:2px solid transparent}
+.mc-progress li[aria-current=step]{color:var(--green);font-weight:600;border-bottom-color:var(--green)}
+#mortgage-check-form{display:block;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#mortgage-check-form fieldset{min-width:0;border:0;padding:0;margin:0}
+#mortgage-check-dialog [hidden]{display:none!important}
+#mortgage-check-form label{display:block;color:var(--ink);font-size:14px;line-height:1.5;font-weight:600;margin:18px 0 8px}
+#mortgage-check-form label span{font-weight:400}
+#mortgage-check-form input:not([type=checkbox]),#mortgage-check-form select{width:100%;min-width:0;min-height:52px;padding:12px 14px;margin:0;border:1px solid #bfcfc5;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;box-sizing:border-box}
+#mortgage-check-form input::placeholder{color:#6b7b73;opacity:1}
+#mortgage-check-form select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23044e3a' stroke-width='1.8'%3E%3Cpath d='m7 9 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:44px}
+.mc-field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc-help{font-size:14px;color:var(--muted);line-height:1.65;margin:12px 0 0}
+.mc-step>.mc-help:first-of-type{margin-top:0}
+.mc-extra{margin-top:24px;border-block:1px solid var(--line)}
+.mc-extra summary{position:relative;padding:17px 27px 17px 0;cursor:pointer;color:var(--green);font-size:14px;font-weight:600;list-style:none;border:0}
+.mc-extra summary::-webkit-details-marker{display:none}
+.mc-extra summary::after{content:'+';position:absolute;right:4px;top:13px;font-size:22px;font-weight:400}
+.mc-extra[open] summary::after{content:'−'}
+.mc-extra summary span{font-weight:400}
+.mc-extra>div{padding-bottom:24px}
+#mortgage-check-form .mc-extra label:first-child{margin-top:0}
+#mortgage-check-form .button{width:100%;margin-top:26px;min-height:54px;font-size:15px}
+#mortgage-check-form .button:disabled{cursor:wait;opacity:.65;transform:none}
+.mc-estimate{border:1px solid #d8e6dd;border-radius:16px;padding:20px;background:#f3f8f5;margin-bottom:18px}
+.mc-estimate h3{font-size:19px;margin:0 0 8px;letter-spacing:-.025em}
+.mc-estimate p{font-size:14px;line-height:1.65;margin:0;color:var(--muted)}
+.mc-estimate .mc-amount{display:block;font-size:32px;font-weight:600;line-height:1.3;color:var(--green);letter-spacing:-.035em;margin:8px 0}
+#mortgage-check-form .mc-consent{display:flex;gap:12px;align-items:flex-start;margin:24px 0 14px;font-weight:400}
+.mc-consent input{appearance:auto;width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--green)}
+.mc-consent span{font-size:14px;line-height:1.65}
+.mc-consent a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mc-identification{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.mc-back{display:block;margin:17px auto;padding:5px 0;border:0;border-bottom:1px solid #a1b7aa;background:none;font-size:14px;color:var(--green)}
+.mc-back:disabled{opacity:.5}
+#mc-status{margin:18px 0 0;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+#mc-status:empty{display:none}
+.mc-honey,.mc-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.masthead .nav-row nav a.mc-nav{font-weight:650}
+@media(min-width:1051px) and (max-width:1280px){.masthead .nav-row{gap:22px}.masthead .nav-row nav{gap:19px}.masthead .brand-wordmark{font-size:24px}}
+@media(max-width:800px){.mc-banner{grid-template-columns:1fr;gap:22px;padding:30px;margin-top:42px}.mc-banner h2{font-size:36px}.mc-banner-action{max-width:520px}.mc-side{bottom:16px;right:14px;padding:12px 16px;font-size:14px}}
+@media(max-width:560px){#mortgage-check-dialog{border-radius:0}.mc-scroll{padding:26px 22px 30px}.mc-masthead{padding:16px 22px}#mortgage-check-dialog h2{font-size:38px}.mc-field-row{gap:12px}.mc-banner{padding:26px;border-radius:22px}.mc-banner h2{font-size:32px}.mc-banner-action .button{width:100%}.mc-banner-action p{font-size:16px}}
+@media(max-width:360px){.mc-field-row{grid-template-columns:1fr;gap:0}.mc-scroll{padding-inline:18px}#mortgage-check-dialog h2{font-size:34px}.mc-banner{padding:22px}.mc-banner h2{font-size:30px}}

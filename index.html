@@ -158,13 +158,14 @@
 
 
 <link rel="stylesheet" href="assets/modern.css?v=1">
+<link rel="stylesheet" href="assets/mortgage-check.css?v=1">
 </head>
 <body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="logo-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.43 0 0 0 -0.114"/></filter></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap nav-row"><a class="brand" href="#home" aria-label="2econd Chance home"><span class="logo" aria-hidden="true"><span class="logo-symbol"><img src="assets/brand-logo.webp" alt="" width="1254" height="1254"></span></span><span class="brand-wordmark">2econd Chance</span></a>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="#options">Your options</a><a href="#approach">Our approach</a><a href="#guides">Guides</a><a href="#faq">FAQs</a>
+      <a href="#options">Your options</a><a href="#approach">Our approach</a><a href="#guides">Guides</a><a href="#faq">FAQs</a><a class="mc-trigger mc-nav" href="#mortgage-check">Mortgage Check</a>
     </nav>
     <a class="button nav-cta button-white" href="#contact">Take a second look</a>
     <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -191,6 +192,7 @@
     <a class="button mortgage-main-cta" href="#contact">Take a second look</a>
   </div>
 </section>
+<section class="mc-banner wrap" id="mortgage-check" aria-labelledby="mc-banner-title"><div><p class="eyebrow">MORTGAGE CHECK</p><h2 id="mc-banner-title">Could switching leave you ahead—even after penalties and fees?</h2></div><div class="mc-banner-action"><p>Share a few mortgage details. We’ll review your options and contact you if we identify a potential saving.</p><a class="button mc-trigger" href="#mortgage-check">Check my mortgage</a></div></section>
 <div class="fresh-intro wrap"><p>For business owners, contractors and independent earners, a bank decline can leave plenty of questions.</p><p>We help you understand your options and find a practical way forward.</p></div>
 
 <figure class="intro-video wrap" id="video" aria-label="2econd Chance video">
@@ -228,8 +230,52 @@
  </div>
  <div class="wrap footer-bottom"><p>Mortgage approval, rates and terms are subject to lender criteria. Mortgage services provided through Premiere Mortgage Centre Inc.</p><p>Ontario, Canada · <span id="year">2026</span> 2econd Chance</p></div>
 </footer>
+<a class="mc-side mc-trigger" href="#mortgage-check" aria-label="Open Mortgage Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg><span>Mortgage Check</span></a>
+<dialog id="mortgage-check-dialog" aria-labelledby="mc-title">
+  <div class="mc-masthead"><span>2econd Chance</span><button type="button" class="mc-close" aria-label="Close Mortgage Check">Close ×</button></div>
+  <div class="mc-scroll">
+    <p class="eyebrow">MORTGAGE CHECK</p>
+    <h2 id="mc-title">Could switching<br> leave you ahead?</h2>
+    <p class="mc-intro">Even after penalties and fees. Start with a few details; add more if you have them.</p>
+    <ol class="mc-progress" aria-label="Form progress"><li aria-current="step">Your mortgage</li><li>Your details</li></ol>
+    <form id="mortgage-check-form">
+      <fieldset class="mc-step" id="mc-mortgage-step"><legend class="mc-sr-only">Your mortgage</legend>
+        <p class="mc-help">Approximate figures are fine. Leave anything you don’t know blank.</p>
+        <label for="mc-lender">Current lender</label><input id="mc-lender" name="lender" maxlength="120" autocomplete="off" placeholder="Your bank or mortgage lender">
+        <label for="mc-type">Mortgage type</label><select id="mc-type" name="rateType" required><option value="">Select a type</option><option value="Fixed">Fixed · closed mortgage</option><option value="Variable">Variable · closed mortgage</option><option value="Open">Open mortgage</option><option value="Not sure">I’m not sure</option></select>
+        <label for="mc-balance">Mortgage balance <span>(CAD)</span></label><input id="mc-balance" name="balance" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" placeholder="For example, 500000">
+        <div class="mc-field-row"><div><label for="mc-rate">Current rate <span>(%)</span></label><input id="mc-rate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.001" placeholder="For example, 5.49"></div><div><label for="mc-renewal">Renewal month</label><input id="mc-renewal" name="renewalMonth" type="month" min="2000-01" max="2100-12"></div></div>
+        <details class="mc-extra"><summary>Have more details? Add them <span>(optional)</span></summary><div>
+          <label for="mc-amortization">Remaining amortization <span>(years)</span></label><input id="mc-amortization" name="amortization" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="For example, 23">
+          <p class="mc-help">These fixed-rate details may be on your mortgage agreement or lender’s penalty calculator. Skip them if you’re unsure.</p>
+          <label for="mc-posted">Original posted rate <span>(%)</span></label><input id="mc-posted" name="originalPostedRate" type="number" inputmode="decimal" min="0" max="30" step="0.001" placeholder="If shown on your agreement">
+          <label for="mc-discount">Original rate discount <span>(percentage points)</span></label><input id="mc-discount" name="originalDiscount" type="number" inputmode="decimal" min="0" max="30" step="0.001" placeholder="For example, 1.50">
+          <label for="mc-comparison">Lender’s adjusted IRD comparison rate <span>(%)</span></label><input id="mc-comparison" name="comparisonRate" type="number" inputmode="decimal" min="0" max="30" step="0.001" aria-describedby="mc-comparison-help"><p id="mc-comparison-help" class="mc-help">Only enter the comparison rate your current lender uses after any discount adjustment. This is not the new lender’s offered rate.</p>
+          <label for="mc-quote">Lender’s quoted payout penalty <span>(CAD)</span></label><input id="mc-quote" name="quotedPenalty" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="If you already have a quote">
+          <label for="mc-quote-date">Payout quote date <span>(optional)</span></label><input id="mc-quote-date" name="quoteDate" type="date">
+        </div></details>
+        <button class="button mc-next" type="button">Continue</button>
+      </fieldset>
+      <fieldset class="mc-step" id="mc-contact-step" hidden disabled><legend class="mc-sr-only">Your contact details and consent</legend>
+        <div class="mc-estimate" id="mc-estimate" aria-live="polite"></div>
+        <p class="mc-help">We compare costs through your current renewal date, including penalties, fees and any eligible cashback. A lower payment from extending amortization does not by itself mean a saving.</p>
+        <label for="mc-name">Your name</label><input id="mc-name" name="name" autocomplete="name" maxlength="120" required>
+        <label for="mc-email">Email address</label><input id="mc-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <div class="mc-honey" aria-hidden="true"><label for="mc-website">Website</label><input id="mc-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="mc-consent" for="mc-consent"><input id="mc-consent" type="checkbox" required><span>I consent to Rishi Bulsara at Premiere Mortgage Centre Inc. using my mortgage details to review potential savings and emailing me about mortgage savings opportunities. I can withdraw my consent at any time by emailing <a href="mailto:yes@2econdchance.ca">yes@2econdchance.ca</a>.</span></label>
+        <p class="mc-identification">Rishi Bulsara · Mortgage Agent Level 1 · Licence #M26000864<br>Premiere Mortgage Centre Inc. · Brokerage Licence #10317<br>1655 Dupont Street, Suite 101, Toronto, ON M6P 3T1</p>
+        <button class="button mc-submit" type="submit">Request my mortgage review</button>
+        <button class="mc-back" type="button">Back to mortgage details</button>
+        <p class="mc-help">No credit check at this stage. Any estimate needs lender verification.</p>
+      </fieldset>
+      <p id="mc-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</dialog>
+
 <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close" aria-label="Close guide">Close ×</button><p class="eyebrow">2ECOND CHANCE GUIDES</p><h2 id="guide-title"></h2><div id="guide-body"></div><a class="button" href="#contact" id="guide-contact">Talk about your options</a></dialog>
 <dialog id="assessment-dialog" aria-labelledby="assessment-title"><div class="assessment-masthead"><span class="brand"><span class="logo" aria-hidden="true"><span class="logo-symbol"><img src="assets/brand-logo.webp" alt=""></span><span class="logo-wordmark">2econd Chance</span></span><span>2econd Chance</span></span><button class="assessment-close dialog-close" aria-label="Close questionnaire">Close ×</button></div><div id="assessment-content"></div></dialog>
+<script src="assets/mortgage-math.js?v=1" defer></script><script src="assets/mortgage-check.js?v=1" defer></script>
 <script src="assets/assessment.js?v=10" defer></script><script src="assets/site.js?v=3" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
