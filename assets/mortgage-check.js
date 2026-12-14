@@ -4,7 +4,7 @@
   const form = document.getElementById('mortgage-check-form');
   if (!dialog || !form) return;
   const endpoint = 'https://script.google.com/macros/s/AKfycby5Za25pm9W2FDOrUOj1HFjYeRk0fIySO3BsZsPvLitkM1-DHss7r5NAxV6K_oCEwBMdw/exec';
-  const version = 'mortgage-check-v1';
+  const version = 'mortgage-check-v2';
   const consentVersion = 'mortgage-watch-v1';
   const first = document.getElementById('mc-mortgage-step');
   const second = document.getElementById('mc-contact-step');
@@ -14,7 +14,7 @@
   const send = form.querySelector('.mc-submit');
   const next = form.querySelector('.mc-next');
   const back = form.querySelector('.mc-back');
-  const numbers = ['balance','rate','amortization','quotedPenalty'];
+  const numbers = ['balance','rate','amortization','quotedPenalty','homeValue','quotedPayoutFees'];
   let openedAt = Date.now(), request = null, sending = false, saved = false, opener = null, step = 0;
   const currency = new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'});
   const monthNow = () => {
@@ -46,6 +46,11 @@
     const heading=document.createElement('h3');heading.textContent=title;estimatePanel.append(heading);
     if (amount!==null) {const value=document.createElement('span');value.className='mc-amount';value.textContent=currency.format(amount);estimatePanel.append(value);}
     const note=document.createElement('p');note.textContent=text;estimatePanel.append(note);
+    if (data.quotedPayoutFees !== null) {
+      const fees = document.createElement('p');
+      fees.textContent = 'Other payout fees you entered: ' + currency.format(data.quotedPayoutFees) + '. We’ll verify these fees and review any additional switching costs.';
+      estimatePanel.append(fees);
+    }
   }
   function showStep(value) {
     step=value;first.hidden=value!==0;first.disabled=value!==0;second.hidden=value!==1;second.disabled=value!==1;
@@ -96,3 +101,4 @@
   });
   if(location.hash==='#mortgage-check')open();
 })();
+

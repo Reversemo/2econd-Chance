@@ -85,7 +85,7 @@ function renderCaptureForm() {
     if (!captureContact.name.trim()) { status.textContent = 'Please enter your name.'; return; }
     if (!captureRequest) {
       const answers = Object.fromEntries(assessmentPath().map(key => [key, assessmentAnswers[key]]));
-      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v2', consent: true, consentVersion: 'inquiry-v2',
+      captureRequest = {id: crypto.randomUUID(), version: 'second-chance-capture-v3', consent: true, consentVersion: 'inquiry-v2',
         name: captureContact.name.trim(), email: captureContact.email.trim(), phone: captureContact.phone.trim(), answers,
         website: honey.value, startedAt: captureStartedAt};
     }
@@ -117,15 +117,7 @@ function renderCaptureForm() {
   }
   assessmentContent.append(form);
 }
-function assessmentPath() {
-  const goal = assessmentAnswers.goal;
-  let branch = [];
-  if (goal === 'Buying a home') branch = ['purchase'];
-  if (goal === 'Renewing my mortgage' && assessmentAnswers.ownership === 'Yes, I own a property') branch = ['renewalDate', 'currentRate', 'mortgageAmount', 'renewal'];
-  if (goal === 'Taking equity out') branch = ['equity'];
-  if (goal === 'Taking equity out' && assessmentAnswers.ownership === 'Yes, I own a property') branch = ['equityAmount', 'mortgageAmount', 'propertyValue', 'currentRate', ...branch];
-  if (goal === 'Consolidating debt') branch = ['debt'];
-  const a = assessmentAnswers;
+function incomeQuestionPath(a) {
   const employment = ['selfEmployed'];
   if (a.selfEmployed === 'Yes') {
     employment.push('taxReflects');
@@ -158,22 +150,39 @@ function assessmentPath() {
       if (a.incomeType === 'Pension or other income') employment.push('incomeDuration', 'durationRecords');
     }
   }
-  const purchaseDetails = goal === 'Buying a home' ? ['purchaseTiming', 'purchaseValue', 'firstHome'] : [];
-  let propertyQuestions = ['ownership'];
-  if (goal === 'I’m exploring my options') {
-    propertyQuestions = ['exploreHomeOwner'];
-    if (a.exploreHomeOwner === 'Yes') propertyQuestions.push('exploreEquityUse');
-    if (a.exploreHomeOwner === 'No') propertyQuestions.push('exploreBuyingSoon');
+  return employment;
+}
+function goalFirstPath(a) {
+  const opening = ['goal'];
+  let remaining = [];
+  if (a.goal === 'Buying a home') {
+    opening.push('purchaseTiming', 'purchaseValue', 'firstHome');
+    remaining = ['ownership', 'purchase'];
+  } else if (a.goal === 'Renewing my mortgage') {
+    opening.push('renewalDate', 'currentRate', 'mortgageAmount');
+    if (a.renewalDate === 'I’m not sure') opening.push('renewal');
+  } else if (a.goal === 'Taking equity out') {
+    opening.push('equityAmount', 'mortgageAmount', 'propertyValue', 'currentRate');
+    remaining = ['equity'];
+  } else if (a.goal === 'I’m exploring my options') {
+    opening.push('exploreHomeOwner');
+    if (a.exploreHomeOwner === 'Yes') opening.push('exploreEquityUse');
+    if (a.exploreHomeOwner === 'No') opening.push('exploreBuyingSoon');
+  } else if (a.goal === 'Consolidating debt') {
+    remaining = ['ownership', 'debt'];
   }
-  return [...employment, 'goal', ...purchaseDetails, ...propertyQuestions, ...branch, 'concern', 'timing'];
+  return [...opening, ...incomeQuestionPath(a), ...remaining, 'concern', 'timing'];
+}
+function assessmentPath() {
+  return goalFirstPath(assessmentAnswers);
 }
 function assessmentSummary() {
   const goal = assessmentAnswers.goal;
   const owner = assessmentAnswers.ownership === 'Yes, I own a property';
-  if (goal === 'Renewing my mortgage' && !owner) {
+  if (goal === 'Renewing my mortgage' && assessmentAnswers.ownership && !owner) {
     return {title: 'Let’s review your mortgage plans.', text: 'We’ll review the answers you’ve shared and clarify the next steps for your situation.'};
   }
-  if ((goal === 'Taking equity out' || goal === 'Consolidating debt') && !owner) {
+  if ((goal === 'Taking equity out' || goal === 'Consolidating debt') && assessmentAnswers.ownership && !owner) {
     return {title: 'Start with your property and borrowing goals.', text: 'Equity take-out requires an ownership interest and sufficient available equity. A conversation can clarify your situation and whether mortgage financing is relevant to your goal. Other borrowing or planning options may need consideration.'};
   }
   const results = {
@@ -194,8 +203,6 @@ function advanceAssessment(key, answer) {
     assessmentPath().slice(assessmentStep + 1).forEach(nextKey => delete assessmentAnswers[nextKey]);
   }
   assessmentAnswers[key] = answer;
-  if (key === 'goal') window.mortgagePreferredGoal = null;
-  else if (window.mortgagePreferredGoal) assessmentAnswers.goal = window.mortgagePreferredGoal;
   assessmentStep += 1;
   renderAssessment();
 }
@@ -203,9 +210,9 @@ function renderAssessment() {
   const path = assessmentPath();
   assessmentContent.replaceChildren();
   const keyNow = path[assessmentStep];
-  const stage = assessmentStep === path.length ? 3 : keyNow === 'goal' ? 1 : ['exploreHomeOwner','exploreEquityUse','exploreBuyingSoon','equityAmount','propertyValue','purchaseTiming','purchaseValue','firstHome','renewalDate','currentRate','mortgageAmount','ownership','purchase','equity','debt','renewal','concern','timing'].includes(keyNow) ? 2 : 0;
+  const stage = assessmentStep === path.length ? 2 : keyNow === 'goal' ? 0 : 1;
   const progress = document.createElement('ol'); progress.className = 'assessment-progress'; progress.setAttribute('aria-label', 'Questionnaire progress');
-  ['Income', 'Your goal', 'Property', 'Review'].forEach((label, index) => {
+  ['Your goal', 'Your details', 'Review'].forEach((label, index) => {
     const item = document.createElement('li'); item.textContent = label;
     item.className = index < stage ? 'complete' : index === stage ? 'current' : '';
     if (index === stage) item.setAttribute('aria-current', 'step');
@@ -348,14 +355,29 @@ function renderAssessment() {
   const reset = document.createElement('button');reset.className='text-link';reset.textContent='Start again';reset.addEventListener('click',()=>{assessmentStep=0;assessmentAnswers={};captureRequest=null;captureSaved=null;captureStartedAt=Date.now();captureContact.consent=false;renderAssessment();});controls.append(reset);assessmentContent.append(controls);
   title.focus();
 }
+function startAssessmentForGoal(goal) {
+  if (captureSending) { assessmentDialog.showModal(); return; }
+  assessmentAnswers = {goal};
+  assessmentStep = 1;
+  captureRequest = null;
+  captureSaved = null;
+  captureContact.consent = false;
+  captureStartedAt = Date.now();
+  openAssessment();
+}
 function openAssessment(event) {
   if (event) event.preventDefault();
   if (captureSending) { assessmentDialog.showModal(); return; }
+  if (event && event.currentTarget.dataset.interest) {
+    const goal = {'Buying a home': 'Buying a home', 'Renewing a mortgage': 'Renewing my mortgage', 'Refinancing': 'Taking equity out'}[event.currentTarget.dataset.interest];
+    if (goal) { startAssessmentForGoal(goal); return; }
+  }
   if (!captureContact.name) captureContact.name = document.querySelector('#name').value;
   if (!captureContact.email) captureContact.email = document.querySelector('#email').value;
   assessmentDialog.showModal(); renderAssessment();
 }
 document.querySelectorAll('.assessment-start, .button[href="#contact"], [data-interest]').forEach(button=>button.addEventListener('click',openAssessment));
 document.querySelector('.assessment-close').addEventListener('click',()=>assessmentDialog.close());
+
 
 

@@ -267,10 +267,12 @@
         <label for="mc-type">Mortgage type</label><select id="mc-type" name="rateType" required><option value="">Select a type</option><option value="Fixed">Fixed · closed mortgage</option><option value="Variable">Variable · closed mortgage</option><option value="Open">Open mortgage</option><option value="Not sure">I’m not sure</option></select>
         <label for="mc-balance">Mortgage balance <span>(CAD)</span></label><input id="mc-balance" name="balance" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" placeholder="For example, 500000">
         <div class="mc-field-row"><div><label for="mc-rate">Current rate <span>(%)</span></label><input id="mc-rate" name="rate" type="number" inputmode="decimal" min="0" max="30" step="0.001" placeholder="For example, 5.49"></div><div><label for="mc-renewal">Renewal month</label><input id="mc-renewal" name="renewalMonth" type="month" min="2000-01" max="2100-12"></div></div>
+        <label for="mc-home-value">Estimated current home value <span>(CAD, optional)</span></label><input id="mc-home-value" name="homeValue" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" placeholder="Your best estimate is fine">
         <details class="mc-extra"><summary>Have more details? Add them <span>(optional)</span></summary><div>
           <label for="mc-amortization">Remaining amortization <span>(years)</span></label><input id="mc-amortization" name="amortization" type="number" inputmode="decimal" min="0" max="50" step="0.1" placeholder="For example, 23">
-          <p class="mc-help">If you already have a payout quote from your lender, you can add it below. Otherwise, leave these fields blank.</p>
+          <p class="mc-help">Have a current penalty and payout-fee quote from your lender? Add the amounts below. If not, leave them blank and we’ll review what can be estimated.</p>
           <label for="mc-quote">Lender’s quoted payout penalty <span>(CAD)</span></label><input id="mc-quote" name="quotedPenalty" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="If you already have a quote">
+          <label for="mc-payout-fees">Other quoted payout fees <span>(CAD)</span></label><input id="mc-payout-fees" name="quotedPayoutFees" type="number" inputmode="decimal" min="0" max="10000000" step="0.01" placeholder="If shown in your lender’s quote"><p class="mc-help">Include discharge or administration fees. Enter the prepayment penalty above, and leave out your mortgage balance and accrued interest.</p>
         </div></details>
         <button class="button mc-next" type="button">Continue</button>
       </fieldset>
@@ -293,8 +295,8 @@
 
 <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close" aria-label="Close guide">Close ×</button><p class="eyebrow">2ECOND CHANCE GUIDES</p><h2 id="guide-title"></h2><div id="guide-body"></div><a class="button" href="#contact" id="guide-contact">Talk about your options</a></dialog>
 <dialog id="assessment-dialog" aria-labelledby="assessment-title"><div class="assessment-masthead"><span class="brand"><span class="logo" aria-hidden="true"><span class="logo-symbol"><img src="assets/brand-logo.webp" alt=""></span><span class="logo-wordmark">2econd Chance</span></span><span>2econd Chance</span></span><button class="assessment-close dialog-close" aria-label="Close questionnaire">Close ×</button></div><div id="assessment-content"></div></dialog>
-<script src="assets/mortgage-math.js?v=1" defer></script><script src="assets/mortgage-check.js?v=3" defer></script>
-<script src="assets/assessment.js?v=10" defer></script><script src="assets/site.js?v=3" defer></script>
+<script src="assets/mortgage-math.js?v=1" defer></script><script src="assets/mortgage-check.js?v=5" defer></script>
+<script src="assets/assessment.js?v=11" defer></script><script src="assets/site.js?v=4" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   const choices = document.querySelectorAll('[data-mortgage-choice]');
@@ -304,12 +306,10 @@ document.addEventListener('DOMContentLoaded', function () {
       choices.forEach(function (choice) {
         choice.setAttribute('aria-pressed', String(choice === button));
       });
-      window.mortgagePreferredGoal = button.dataset.mortgageChoice;
-      assessmentAnswers.goal = button.dataset.mortgageChoice;
-      captureRequest = null;
-      callToAction.focus();
+      startAssessmentForGoal(button.dataset.mortgageChoice);
     });
   });
 });
 </script></body></html>
+
 
