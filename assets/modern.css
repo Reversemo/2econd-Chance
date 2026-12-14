@@ -405,3 +405,7 @@ footer .footer-bottom p:first-child{max-width:730px}
 
 /* Keep the approved approval disclaimer readable below the hero action. */
 .hero-copy .hero-disclaimer{max-width:640px;margin:16px auto 0;color:#fff;font-size:14px;line-height:1.5}
+
+.commitment-copy{max-width:850px;margin-top:28px;color:var(--ink);font-size:clamp(18px,1.55vw,21px);line-height:1.7}
+.commitment-copy p{margin:0 0 18px}
+.commitment-copy p:last-child{margin-bottom:0}
