@@ -90,9 +90,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .section-top{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:110px;margin-bottom:48px}
 .section-top h2{margin-bottom:0}
 .section-top>p{max-width:410px;margin:0 0 4px;color:var(--muted);font-size:17px;line-height:1.7}
-.trade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .trade-card{display:block;border:0;border-radius:0;background:#fff;overflow:visible;box-shadow:none}
 .trade-card .photo{border-radius:22px;aspect-ratio:1.16;transition:filter .25s}
+.trade-card .trade-photo{position:relative;overflow:hidden;background:none}
+.trade-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.trade-photo-electrical img{object-position:38% center}
+.trade-photo-hvac img{object-position:50% 38%}
 .trade-card>div:last-child{padding:27px 3px 0}
 .trade-card h3{font-size:24px;max-width:350px;min-height:2.5em;margin-bottom:14px}
 .trade-card p{font-size:16px;line-height:1.7;color:var(--muted);max-width:none;margin:0}
@@ -216,7 +220,7 @@ footer .footer-bottom p:first-child{max-width:730px}
  .hero-copy h1{font-size:clamp(58px,6.4vw,78px)}
  .fresh-intro,.section-top{gap:60px}
  .service-layout,.approach,.faq-layout,#contact{gap:60px}
- .trade-grid{gap:22px}
+ .trade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
  .trade-card h3{font-size:22px}
  .guide-grid{gap:50px}
  #contact{width:calc(100% - 56px)}
