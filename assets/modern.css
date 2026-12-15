@@ -60,7 +60,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hero-copy{padding:74px 30px 108px;max-width:1120px;text-align:center}
 .hero-copy h1{margin:0 auto 25px;max-width:1070px;color:#fff;font-size:clamp(52px,6.25vw,92px);font-weight:500;letter-spacing:-.065em;line-height:1.04}
 .hero-look{white-space:nowrap}
-.hero-copy .hero-eyes{display:inline-block;width:1.15em;height:auto;max-width:none;margin-left:.03em;vertical-align:-.08em}
+.hero-look-eyes{display:inline-block;width:.86em;color:transparent;letter-spacing:0;background:url("second-look-eyes.webp") center / 1.1em auto no-repeat}
+@media(forced-colors:active){.hero-look-eyes{background-image:none;color:inherit}}
 .hero-copy p{margin:0 auto 29px;color:#fff;font-size:20px;line-height:1.55}
 .hero-cta{min-height:55px;padding-inline:28px}
 .goal-dock{position:relative;z-index:2;width:min(1220px,calc(100% - 72px));margin:-52px auto 0;display:grid;grid-template-columns:145px minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 16px 55px #12372912}
