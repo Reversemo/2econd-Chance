@@ -52,3 +52,13 @@ html{scroll-padding-top:80px}
   .brand-navigation #navigation a{padding:13px 0 11px;font-size:14px;letter-spacing:.06em;border-top:1px solid #ffffff24;border-bottom-width:2px}
 }
 @media print{.brand-navigation{display:none}}
+
+/* Equal-size Trades name, retaining the approved hammer and ladder letters. */
+.brand-header-name--trades{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:.3em;row-gap:.18em;margin-bottom:18px}
+.brand-name-prefix{white-space:nowrap}
+.brand-header-name--trades .trades-lettering,.footer-brand-name .trades-lettering{display:inline-block;flex:0 0 auto;width:auto;height:.85em;aspect-ratio:1580 / 360;vertical-align:baseline}
+.footer-brand-trades{display:flex;align-items:center;gap:20px;width:100%;max-width:550px;min-width:0;color:#fff}
+.footer-brand-trades .footer-house-logo{display:block;flex:0 0 90px;width:90px;height:auto;aspect-ratio:340 / 315}
+.footer-brand-name{display:flex;flex:1 1 auto;min-width:0;align-items:baseline;flex-wrap:wrap;gap:.18em .3em;font-size:32px;font-weight:500;line-height:1.05;letter-spacing:-.045em}
+@media(max-width:850px){.footer-brand-trades{gap:16px}.footer-brand-trades .footer-house-logo{flex-basis:76px;width:76px}.footer-brand-name{font-size:27px}}
+@media(max-width:620px){.brand-header-name--trades{margin-bottom:16px}.footer-brand-name{font-size:25px}}
